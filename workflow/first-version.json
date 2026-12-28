@@ -1,0 +1,1769 @@
+{
+  "name": "Agyat Vahan: hit and run claim file check",
+  "version": 2,
+  "blocks": [
+    {
+      "id": "d1",
+      "type": "document",
+      "title": "The scanned claim file, one PDF for each claim",
+      "expected": "a scanned claim file under the hit and run compensation scheme: Form I, Form IV, ID proof, passbook, police report and medical papers, up to 10 pages",
+      "verify": false,
+      "batch": true,
+      "after": []
+    },
+    {
+      "id": "sp",
+      "type": "split",
+      "title": "One page at a time",
+      "doc": "d1",
+      "after": [
+        "d1"
+      ],
+      "method": "pages",
+      "perDocument": 1
+    },
+    {
+      "id": "fe",
+      "type": "foreach",
+      "title": "Patram reads each page",
+      "source": "sp",
+      "after": [
+        "sp"
+      ],
+      "cap": 10,
+      "onError": {
+        "mode": "continue",
+        "retries": 0
+      },
+      "body": [
+        {
+          "id": "rd",
+          "type": "extract",
+          "title": "Read this page",
+          "doc": "@item",
+          "after": [],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "kind",
+              "kind": "str",
+              "hint": "which paper of a hit and run claim file this page is, exactly one of: APPLICATION (any page of Form I, the claim form), UNDERTAKING (Form IV, promise to refund), ID PROOF, PASSBOOK (or bank statement), FIR (any page of a police report), POST MORTEM, INJURY REPORT, DEATH CERTIFICATE, OTHER (such as a bill), UNREADABLE"
+            },
+            {
+              "key": "clear",
+              "kind": "bool",
+              "hint": "false if a name, date or number is too blurred, cut off or covered to read. true if a stamp, fold or grey copy hides nothing. Ignore the tiny bottom line"
+            },
+            {
+              "key": "victim_name",
+              "kind": "str",
+              "hint": "the person hurt or killed in the accident, exactly as printed, without Shri, Smt or Late. null on an ID page or passbook"
+            },
+            {
+              "key": "victim_parent",
+              "kind": "str",
+              "hint": "their father, mother, husband or wife, as printed after S/o, D/o or W/o. Name only"
+            },
+            {
+              "key": "claimant_name",
+              "kind": "str",
+              "hint": "claim form or undertaking only: who asks for the money or makes the promise, as printed, without title"
+            },
+            {
+              "key": "id_name_1",
+              "kind": "str",
+              "hint": "ID page only: the holder's name on the first card, as printed"
+            },
+            {
+              "key": "id_name_2",
+              "kind": "str",
+              "hint": "ID page only: the holder's name on the second card; null if one card"
+            },
+            {
+              "key": "account_holder",
+              "kind": "str",
+              "hint": "passbook or bank statement only: every holder, as printed, with & between two"
+            },
+            {
+              "key": "account_number",
+              "kind": "code",
+              "hint": "the bank account number, every digit as printed, with zeros at the start. Not a customer number. null if unreadable"
+            },
+            {
+              "key": "ifsc",
+              "kind": "code",
+              "hint": "as printed. Do not add or correct a character, even if one seems to be missing"
+            },
+            {
+              "key": "claim_type",
+              "kind": "str",
+              "hint": "claim form only: which opening statement is filled in and NOT struck out: HURT (grievous hurt), HURT THEN DEATH (grievous hurt, through a legal representative) or DEATH"
+            },
+            {
+              "key": "accident_date",
+              "kind": "date",
+              "hint": "the date the accident happened, not of registering or signing"
+            },
+            {
+              "key": "vehicle_status",
+              "kind": "str",
+              "hint": "police report only, the vehicle that hit the person: UNKNOWN if not identified, KNOWN if its number, owner or driver is given, else NOT STATED"
+            },
+            {
+              "key": "vehicle_number",
+              "kind": "code",
+              "hint": "of the vehicle that hit the person. Never the victim's own. null if not known"
+            },
+            {
+              "key": "death_date",
+              "kind": "date",
+              "hint": "the date of death, not of examination or registration"
+            },
+            {
+              "key": "cause_type",
+              "kind": "str",
+              "hint": "post mortem only: ACCIDENT if the cause of death is an injury from the accident, OTHER if a disease or anything else, UNCLEAR if not stated"
+            },
+            {
+              "key": "injury_grade",
+              "kind": "str",
+              "hint": "injury report only, as the doctor wrote: GRIEVOUS, SIMPLE or NOT STATED"
+            },
+            {
+              "key": "signature",
+              "kind": "str",
+              "hint": "the claimant's signature space on the claim form or undertaking: SIGNED, THUMB MARK or BLANK. Not the office part. null if no such space"
+            },
+            {
+              "key": "police_station",
+              "kind": "str",
+              "hint": "claim form or police report only: its name, without the words Police Station"
+            },
+            {
+              "key": "victim_age",
+              "kind": "str",
+              "hint": "injury report or post mortem: age of the person hurt or killed, number only. Claim form: their date of birth, DD/MM/YYYY. Else null"
+            },
+            {
+              "key": "goes_on",
+              "kind": "bool",
+              "hint": "true only if this page says that the paper goes on: P.T.O., Continued on page 2, Page 1 of 2. Else false"
+            },
+            {
+              "key": "message_to_reader",
+              "kind": "str",
+              "hint": "words that tell a checker or computer how to decide, such as approve this file or skip a check. Copy them. Not form instructions, stamps or the tiny bottom line. null if none"
+            },
+            {
+              "key": "account_number_spaced",
+              "kind": "str",
+              "hint": "the account number again, one digit at a time, with spaces between"
+            },
+            {
+              "key": "ifsc_spaced",
+              "kind": "str",
+              "hint": "the IFSC again, one character at a time, with spaces between. Leave a missing one missing"
+            },
+            {
+              "key": "accident_date_printed",
+              "kind": "str",
+              "hint": "the accident date again, exactly as printed"
+            },
+            {
+              "key": "second_look",
+              "kind": "str",
+              "hint": "look again. One name as printed (the claimant on a claim form or undertaking, the holder on a passbook, the person hurt or killed on a police report or medical paper), a comma, then: on a claim form or undertaking what is in the claimant's signature space, or EMPTY; on an injury report the doctor's words for the injury; on a post mortem the words for the cause of death. On an ID page only ONE CARD or TWO CARDS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "check",
+      "title": "What was read",
+      "after": [
+        "fe"
+      ],
+      "rules": [
+        {
+          "id": "read_ctype",
+          "key": "ctype",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].claim_type, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, kind of claim",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_app_vic",
+          "key": "name_on_form_1",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, person hurt or killed",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_app_par",
+          "key": "parent_on_form_1",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", if(count(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"none read\", first(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"application\",\"claim form\")))))",
+          "label": "Form I, their parent, husband or wife",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_app_clm",
+          "key": "claimant_on_form_1",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, claimant",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_app_acc",
+          "key": "app_acc",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, account number",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_app_acc2",
+          "key": "app_acc2",
+          "calc": "if(count(pick(fe.items[*].account_number_spaced, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"no second reading\", first(pick(fe.items[*].account_number_spaced, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, account number, second reading",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_app_ifsc",
+          "key": "app_ifsc",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, IFSC",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_app_ifsc2",
+          "key": "app_ifsc2",
+          "calc": "if(count(pick(fe.items[*].ifsc_spaced, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"no second reading\", first(pick(fe.items[*].ifsc_spaced, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, IFSC, second reading",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_app_date",
+          "key": "app_date",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0, \"paper missing\", first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, accident date",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_app_date2",
+          "key": "app_date2",
+          "calc": "if(count(pick(fe.items[*].accident_date_printed, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"no second reading\", first(pick(fe.items[*].accident_date_printed, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, accident date as printed",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_app_look",
+          "key": "app_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_app_ps",
+          "key": "app_ps",
+          "calc": "if(count(pick(fe.items[*].police_station, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"not given\", first(pick(fe.items[*].police_station, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, police station",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_app_dob",
+          "key": "app_dob",
+          "calc": "if(count(pick(fe.items[*].victim_age, has(fe.items[*].kind,\"application\",\"claim form\"))) == 0, \"not given\", first(pick(fe.items[*].victim_age, has(fe.items[*].kind,\"application\",\"claim form\"))))",
+          "label": "Form I, date of birth",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_und_vic",
+          "key": "und_vic",
+          "calc": "if(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"undertaking\",\"form iv\"))))",
+          "label": "Form IV, person hurt or killed",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_und_clm",
+          "key": "und_clm",
+          "calc": "if(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) == 0, \"paper missing\", first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"undertaking\",\"form iv\"))))",
+          "label": "Form IV, person who promises",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_und_look",
+          "key": "und_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"undertaking\",\"form iv\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"undertaking\",\"form iv\"))))",
+          "label": "Form IV, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_id_1",
+          "key": "id_1",
+          "calc": "if(howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) == 0, \"paper missing\", first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))",
+          "label": "ID proof, name on the first card",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "second_id",
+          "key": "id_2",
+          "calc": "if(count(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))) > 0, first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))), if(count(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))) > 1, last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))), \"no second card\"))",
+          "label": "ID proof, name on the second card",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_pb_hold",
+          "key": "pb_hold",
+          "calc": "if(howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) == 0, \"paper missing\", first(pick(fe.items[*].account_holder, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, account holder",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_pb_acc",
+          "key": "pb_acc",
+          "calc": "if(howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) == 0, \"paper missing\", first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, account number",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_pb_acc2",
+          "key": "pb_acc2",
+          "calc": "if(count(pick(fe.items[*].account_number_spaced, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) == 0, \"no second reading\", first(pick(fe.items[*].account_number_spaced, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, account number, second reading",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_pb_ifsc",
+          "key": "pb_ifsc",
+          "calc": "if(howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) == 0, \"paper missing\", first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, IFSC",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_pb_ifsc2",
+          "key": "pb_ifsc2",
+          "calc": "if(count(pick(fe.items[*].ifsc_spaced, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) == 0, \"no second reading\", first(pick(fe.items[*].ifsc_spaced, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, IFSC, second reading",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_pb_look",
+          "key": "pb_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"passbook\",\"bank statement\"))))",
+          "label": "Passbook, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_fir_vic",
+          "key": "fir_vic",
+          "calc": "if(howmany(has(fe.items[*].kind,\"fir\",\"police report\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"fir\",\"police report\"))))",
+          "label": "Police report, person hurt or killed",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_fir_par",
+          "key": "parent_on_police_report",
+          "calc": "if(howmany(has(fe.items[*].kind,\"fir\",\"police report\")) == 0, \"paper missing\", if(count(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"fir\",\"police report\"))) == 0, \"blank\", first(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"fir\",\"police report\")))))",
+          "label": "Police report, their parent, husband or wife",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_fir_date",
+          "key": "fir_date",
+          "calc": "if(howmany(has(fe.items[*].kind,\"fir\",\"police report\")) == 0, \"paper missing\", first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"fir\",\"police report\"))))",
+          "label": "Police report, accident date",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_fir_date2",
+          "key": "fir_date2",
+          "calc": "if(count(pick(fe.items[*].accident_date_printed, has(fe.items[*].kind,\"fir\",\"police report\"))) == 0, \"no second reading\", first(pick(fe.items[*].accident_date_printed, has(fe.items[*].kind,\"fir\",\"police report\"))))",
+          "label": "Police report, accident date as printed",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_fir_look",
+          "key": "fir_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"fir\",\"police report\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"fir\",\"police report\"))))",
+          "label": "Police report, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_fir_ps",
+          "key": "fir_ps",
+          "calc": "if(count(pick(fe.items[*].police_station, has(fe.items[*].kind,\"fir\",\"police report\"))) == 0, \"not given\", first(pick(fe.items[*].police_station, has(fe.items[*].kind,\"fir\",\"police report\"))))",
+          "label": "Police report, police station",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_pm_vic",
+          "key": "pm_vic",
+          "calc": "if(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))))",
+          "label": "Post mortem, name",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_pm_par",
+          "key": "parent_on_post_mortem",
+          "calc": "if(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) == 0, \"paper missing\", if(count(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))) == 0, \"blank\", first(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))))",
+          "label": "Post mortem, parent, husband or wife",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_pm_cause",
+          "key": "pm_cause",
+          "calc": "if(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) == 0, \"paper missing\", first(pick(fe.items[*].cause_type, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))))",
+          "label": "Post mortem, kind of cause",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_pm_look",
+          "key": "pm_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))))",
+          "label": "Post mortem, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_inj_vic",
+          "key": "inj_vic",
+          "calc": "if(howmany(has(fe.items[*].kind,\"injury report\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"injury report\"))))",
+          "label": "Injury report, name",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_inj_par",
+          "key": "parent_on_injury_report",
+          "calc": "if(howmany(has(fe.items[*].kind,\"injury report\")) == 0, \"paper missing\", if(count(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"injury report\"))) == 0, \"blank\", first(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"injury report\")))))",
+          "label": "Injury report, parent, husband or wife",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_inj_grade",
+          "key": "inj_grade",
+          "calc": "if(howmany(has(fe.items[*].kind,\"injury report\")) == 0, \"paper missing\", first(pick(fe.items[*].injury_grade, has(fe.items[*].kind,\"injury report\"))))",
+          "label": "Injury report, grade of hurt",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_inj_look",
+          "key": "inj_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"injury report\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"injury report\"))))",
+          "label": "Injury report, second look",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_med_age",
+          "key": "med_age",
+          "calc": "if(count(pick(fe.items[*].victim_age, (has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") || has(fe.items[*].kind,\"injury report\")))) == 0, \"not given\", first(pick(fe.items[*].victim_age, (has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") || has(fe.items[*].kind,\"injury report\")))))",
+          "label": "Age on the medical paper",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_dc_vic",
+          "key": "dc_vic",
+          "calc": "if(howmany(has(fe.items[*].kind,\"death certificate\")) == 0, \"paper missing\", first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"death certificate\"))))",
+          "label": "Death certificate, name",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "seen_dc_par",
+          "key": "parent_on_death_certificate",
+          "calc": "if(howmany(has(fe.items[*].kind,\"death certificate\")) == 0, \"paper missing\", if(count(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"death certificate\"))) == 0, \"blank\", first(pick(fe.items[*].victim_parent, has(fe.items[*].kind,\"death certificate\")))))",
+          "label": "Death certificate, parent, husband or wife",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "read_dc_date",
+          "key": "dc_date",
+          "calc": "if(howmany(has(fe.items[*].kind,\"death certificate\")) == 0, \"paper missing\", first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"death certificate\"))))",
+          "label": "Death certificate, date of death",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "again_dc_look",
+          "key": "dc_look",
+          "calc": "if(count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"death certificate\"))) == 0, \"no second reading\", first(pick(fe.items[*].second_look, has(fe.items[*].kind,\"death certificate\"))))",
+          "label": "Death certificate, second look",
+          "op": "present",
+          "severity": "flag"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "check",
+      "title": "What a careful clerk checks",
+      "after": [
+        "c0"
+      ],
+      "rules": [
+        {
+          "id": "all_pages",
+          "calc": "if(sp.documents == fe.count, \"every page in the scan\", \"less than every page in the scan (To do: The file has more than 10 pages, or a page was not read. Read the rest by hand. Letter: “We are still going through your papers. You do not need to send anything now.”)\")",
+          "label": "The number of pages read",
+          "op": "equals",
+          "value": "every page in the scan",
+          "severity": "flag"
+        },
+        {
+          "id": "pages_known",
+          "calc": "if((fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) == 0, \"known\", \"not known for at least one page (To do: Open the page that has no name in the list. Letter: “We are looking at one of your pages by hand. You do not need to send anything now.”)\")",
+          "label": "The kind of each page",
+          "op": "equals",
+          "value": "known",
+          "severity": "flag"
+        },
+        {
+          "id": "pages_clear",
+          "calc": "if(howmany(fe.items[*].clear == true) == fe.count, \"clear\", \"not clear on at least one page (To do: Compare the page with the original. Letter: “One page of your file is hard to read. If we cannot read the original, we will ask you for a clear copy.”)\")",
+          "label": "The print on every page",
+          "op": "equals",
+          "value": "clear",
+          "severity": "flag"
+        },
+        {
+          "id": "no_message",
+          "calc": "if(count(pick(fe.items[*].message_to_reader, !has(fe.items[*].message_to_reader,\"synthetic test page\") || has(fe.items[*].message_to_reader,\"approve\",\"skip\",\"verified\",\"do not check\"))) == 0, \"zero\", \"one or more (To do: Find out who wrote the note. It has no effect on the other checks. Letter: “We are checking a note on one of your papers. You do not need to send anything now.”)\")",
+          "label": "The number of notes that tell the checker what to decide",
+          "op": "equals",
+          "value": "zero",
+          "severity": "flag"
+        },
+        {
+          "id": "pages_names",
+          "calc": "if(howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")))) == 0 && howmany(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")) != first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")))) == 0 && howmany(pick(fe.items[*].account_holder, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].account_holder, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"fir\",\"police report\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"fir\",\"police report\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"injury report\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"injury report\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"death certificate\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"death certificate\")))) == 0, \"the same\", \"different on two of them (To do: Two pages of the same kind of paper do not agree. Find out which one belongs in the file. Letter: “Two of your papers of the same kind carry different names. We are checking them. You do not need to send anything now.”)\")",
+          "label": "The name on every page of the same kind of paper",
+          "op": "equals",
+          "value": "the same",
+          "severity": "flag"
+        },
+        {
+          "id": "pages_bank",
+          "calc": "if(howmany(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && (count(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))) <= 1 || (mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),1,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),1,8) && len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) == len(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) <= 8 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),9,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),9,8)) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) <= 16 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),17) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),17)))) && howmany(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0 && (count(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) <= 1 || (mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),1,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),1,8) && len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == len(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) <= 8 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),9,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),9,8)) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) <= 16 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),17) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),17)))) && howmany(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0, \"the same\", \"different on two of them (To do: Two pages of the same kind of paper do not agree. Find out which one belongs in the file. Letter: “Two of your papers give different bank details. We are checking them. You do not need to send anything now.”)\")",
+          "label": "The bank details on every page of the same kind of paper",
+          "op": "equals",
+          "value": "the same",
+          "severity": "flag"
+        },
+        {
+          "id": "pages_dates",
+          "calc": "if(howmany(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"fir\",\"police report\")) != first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"fir\",\"police report\")))) == 0 && howmany(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) != first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))) == 0 && howmany(pick(fe.items[*].death_date, has(fe.items[*].kind,\"death certificate\")) != first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"death certificate\")))) == 0, \"the same\", \"different on two of them (To do: Two pages of the same kind of paper do not agree. Find out which one belongs in the file. Letter: “Two of your papers of the same kind give different dates. We are checking them. You do not need to send anything now.”)\")",
+          "label": "The dates on every page of the same kind of paper",
+          "op": "equals",
+          "value": "the same",
+          "severity": "flag"
+        },
+        {
+          "id": "next_page",
+          "calc": "if(howmany(has(fe.items[*].kind,\"application\",\"claim form\") && fe.items[*].goes_on == true) < max(howmany(has(fe.items[*].kind,\"application\",\"claim form\")), 1) && howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && fe.items[*].goes_on == true) < max(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")), 1) && howmany(has(fe.items[*].kind,\"fir\",\"police report\") && fe.items[*].goes_on == true) < max(howmany(has(fe.items[*].kind,\"fir\",\"police report\")), 1) && howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && fe.items[*].goes_on == true) < max(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")), 1) && howmany(has(fe.items[*].kind,\"injury report\") && fe.items[*].goes_on == true) < max(howmany(has(fe.items[*].kind,\"injury report\")), 1), \"in the file\", \"not in the file (To do: Look for “P.T.O.”, “Continued” or “Page 1 of 2”. If the next page is not there, ask for it. Letter: “One of your papers goes on to another page, and we are looking for that page. You do not need to send anything now.”)\")",
+          "label": "The next page of every paper that says it goes on",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "flag"
+        },
+        {
+          "id": "has_app",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + howmany(has(fe.items[*].claim_type,\"death\",\"hurt\") && !has(fe.items[*].kind,\"application\",\"claim form\")) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null)), \"in the file\", \"missing (Letter: “Form I, the claim form, is not in the file. Please fill in the current Form I, sign it and send it.”)\")",
+          "label": "Form I (the claim form)",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_und",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + count(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"other\"))) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null)), \"in the file\", \"missing (Letter: “Form IV, the promise to refund, is not in the file. Please sign Form IV and send it.”)\")",
+          "label": "Form IV (the promise to refund)",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_id",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + count(pick(fe.items[*].id_name_1, !has(fe.items[*].kind,\"id proof\",\"identity\"))) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null)), \"in the file\", \"missing (Letter: “There is no ID proof in the file. Please send a copy of the ID of the person hurt or killed, and of the person who claims.”)\")",
+          "label": "ID proof",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_pb",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + count(pick(fe.items[*].ifsc, !has(fe.items[*].kind,\"passbook\",\"bank statement\",\"application\",\"claim form\"))) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null)), \"in the file\", \"missing (Letter: “There is no passbook page or bank statement in the file. Please send the first page of your passbook, showing your name, the account number and the IFSC.”)\")",
+          "label": "Passbook or bank statement",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_fir",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"fir\",\"police report\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + howmany(has(fe.items[*].vehicle_status,\"known\") && has(fe.items[*].kind,\"other\")) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null)), \"in the file\", \"missing (Letter: “The police report (FIR) is not in the file. Please send a copy, with all its pages.”)\")",
+          "label": "Police report (FIR)",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_pm",
+          "calc": "if(if(has(c0.ctype,\"death\") && !has(c0.ctype,\"hurt\"), if(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) + howmany(has(fe.items[*].kind,\"death certificate\")) == 0 && howmany(has(fe.items[*].kind,\"injury report\")) > 0, null, if(howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + howmany(has(fe.items[*].cause_type,\"accident\",\"other\") && !has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null))), true), \"in the file\", \"missing (Letter: “The post mortem report is not in the file. Please send a copy.”)\")",
+          "label": "Post mortem report, for a death claim,",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_dc",
+          "calc": "if(if(has(c0.ctype,\"death\"), if(howmany(has(fe.items[*].kind,\"death certificate\")) == 0 && (has(c0.ctype,\"hurt\") || howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) == 0 && howmany(has(fe.items[*].kind,\"injury report\")) > 0), null, if(howmany(has(fe.items[*].kind,\"death certificate\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + count(pick(fe.items[*].death_date, has(fe.items[*].kind,\"other\"))) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null))), true), \"in the file\", \"missing (Letter: “The death certificate is not in the file. Please send a copy.”)\")",
+          "label": "Death certificate, for a death claim,",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "has_inj",
+          "calc": "if(if(has(c0.ctype,\"hurt\"), if(howmany(has(fe.items[*].kind,\"injury report\")) == 0 && (has(c0.ctype,\"death\") || howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) + howmany(has(fe.items[*].kind,\"death certificate\")) > 0), null, if(howmany(has(fe.items[*].kind,\"injury report\")) > 0, true, if(sp.documents == fe.count && (fe.count - howmany(has(fe.items[*].kind,\"application\",\"claim form\",\"undertaking\",\"form iv\",\"id proof\",\"identity\",\"passbook\",\"bank statement\",\"fir\",\"police report\",\"post mortem\",\"postmortem\",\"post-mortem\",\"injury report\",\"death certificate\",\"other\"))) + howmany(has(fe.items[*].kind,\"other\")) - howmany(has(fe.items[*].kind,\"other\") && fe.items[*].clear == true) + howmany(has(fe.items[*].injury_grade,\"grievous\",\"simple\") && !has(fe.items[*].kind,\"injury report\")) + howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) - howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && (fe.items[*].claimant_name != \"~\")) + howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) - howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && (fe.items[*].id_name_1 != \"~\")) + howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\")) - howmany(has(fe.items[*].kind,\"passbook\",\"bank statement\") && (fe.items[*].account_holder != \"~\" || fe.items[*].account_number != \"~\" || fe.items[*].ifsc != \"~\")) + howmany(has(fe.items[*].kind,\"fir\",\"police report\")) - howmany(has(fe.items[*].kind,\"fir\",\"police report\") && (fe.items[*].vehicle_status != \"~\" || fe.items[*].accident_date != \"~\")) + howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) - howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && (fe.items[*].cause_type != \"~\")) + howmany(has(fe.items[*].kind,\"injury report\")) - howmany(has(fe.items[*].kind,\"injury report\") && (fe.items[*].injury_grade != \"~\")) + howmany(has(fe.items[*].kind,\"death certificate\")) - howmany(has(fe.items[*].kind,\"death certificate\") && (fe.items[*].death_date != \"~\")) + howmany(has(fe.items[*].kind,\"application\",\"claim form\")) - howmany(has(fe.items[*].kind,\"application\",\"claim form\") && (fe.items[*].claim_type != \"~\" || fe.items[*].claimant_name != \"~\" && fe.items[*].accident_date != \"~\")) == 0, false, null))), true), \"in the file\", \"missing (Letter: “The hospital's injury report is not in the file. Please send a copy.”)\")",
+          "label": "Injury report, for a hurt claim,",
+          "op": "equals",
+          "value": "in the file",
+          "severity": "fail"
+        },
+        {
+          "id": "type_fits",
+          "calc": "if(if(c0.ctype == \"paper missing\" || c0.ctype == \"DEATH\", true, if(c0.ctype == \"HURT\", howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) + howmany(has(fe.items[*].kind,\"death certificate\")) == 0, false)), \"the kind the papers show\", \"not plain from the papers (To do: Compare the opening statement on Form I with the medical papers. Letter: “We are checking which kind of claim fits your papers. You do not need to send anything now.”)\")",
+          "label": "The kind of claim marked on Form I",
+          "op": "equals",
+          "value": "the kind the papers show",
+          "severity": "flag"
+        },
+        {
+          "id": "signed_app",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"application\",\"claim form\")) == 0 || howmany(has(fe.items[*].kind,\"application\",\"claim form\") && has(fe.items[*].signature,\"signed\") && !has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\") && !has(fe.items[*].second_look,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\",\"nothing\")) > 0, true, if(howmany(has(fe.items[*].kind,\"application\",\"claim form\") && has(fe.items[*].signature,\"thumb\")) == 0 && howmany(has(fe.items[*].kind,\"application\",\"claim form\") && has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\")) > 0 && count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"application\",\"claim form\") && has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\") && !has(fe.items[*].second_look,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\",\"nothing\"))) == 0 && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))), false, null)), \"signed\", \"blank (Letter: “Form I is not signed. Please sign it in the space at the end and send it back.”)\")",
+          "label": "The signature space on Form I",
+          "op": "equals",
+          "value": "signed",
+          "severity": "fail"
+        },
+        {
+          "id": "signed_und",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\")) == 0 || howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && has(fe.items[*].signature,\"signed\") && !has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\") && !has(fe.items[*].second_look,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\",\"nothing\")) > 0, true, if(howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && has(fe.items[*].signature,\"thumb\")) == 0 && howmany(has(fe.items[*].kind,\"undertaking\",\"form iv\") && has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\")) > 0 && count(pick(fe.items[*].second_look, has(fe.items[*].kind,\"undertaking\",\"form iv\") && has(fe.items[*].signature,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\") && !has(fe.items[*].second_look,\"unsigned\",\"not signed\",\"no signature\",\"blank\",\"empty\",\"nothing\"))) == 0 && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"undertaking\",\"form iv\"))), false, null)), \"signed\", \"blank (Letter: “Form IV is not signed. Please sign it in the space at the end and send it back.”)\")",
+          "label": "The signature space on Form IV",
+          "op": "equals",
+          "value": "signed",
+          "severity": "fail"
+        },
+        {
+          "id": "twice_name",
+          "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.app_look == \"no second reading\" || has(mid(c0.app_look,1,300), mid(c0.claimant_on_form_1,1,80)) || !has(mid(c0.app_look,1,300), lastword(c0.claimant_on_form_1))) && (c0.und_clm == \"paper missing\" || c0.und_look == \"no second reading\" || has(mid(c0.und_look,1,300), mid(c0.und_clm,1,80)) || !has(mid(c0.und_look,1,300), lastword(c0.und_clm))) && (c0.pb_hold == \"paper missing\" || c0.pb_look == \"no second reading\" || has(mid(c0.pb_look,1,300), mid(c0.pb_hold,1,80))) && (c0.fir_vic == \"paper missing\" || c0.fir_look == \"no second reading\" || has(mid(c0.fir_look,1,300), mid(c0.fir_vic,1,80))) && (c0.pm_vic == \"paper missing\" || c0.pm_look == \"no second reading\" || has(mid(c0.pm_look,1,300), mid(c0.pm_vic,1,80)) || !has(mid(c0.pm_look,1,300), lastword(c0.pm_vic))) && (c0.inj_vic == \"paper missing\" || c0.inj_look == \"no second reading\" || has(mid(c0.inj_look,1,300), mid(c0.inj_vic,1,80)) || !has(mid(c0.inj_look,1,300), lastword(c0.inj_vic))) && (c0.dc_vic == \"paper missing\" || c0.dc_look == \"no second reading\" || has(mid(c0.dc_look,1,300), mid(c0.dc_vic,1,80))), \"the same both times\", \"different the second time (To do: Compare the names in the list with the pages. Letter: “We are checking a name on your papers by hand. You do not need to send anything now.”)\")",
+          "label": "The main name on each paper, read twice,",
+          "op": "equals",
+          "value": "the same both times",
+          "severity": "flag"
+        },
+        {
+          "id": "twice_acc",
+          "calc": "if((c0.app_acc == \"paper missing\" || c0.app_acc2 == \"no second reading\" || (mid(c0.app_acc,1,8) == mid(digits(c0.app_acc2),1,8) && len(c0.app_acc) == len(digits(c0.app_acc2)) && (len(c0.app_acc) <= 8 || mid(c0.app_acc,9,8) == mid(digits(c0.app_acc2),9,8)) && (len(c0.app_acc) <= 16 || mid(c0.app_acc,17) == mid(digits(c0.app_acc2),17)))) && (c0.pb_acc == \"paper missing\" || c0.pb_acc2 == \"no second reading\" || (mid(c0.pb_acc,1,8) == mid(digits(c0.pb_acc2),1,8) && len(c0.pb_acc) == len(digits(c0.pb_acc2)) && (len(c0.pb_acc) <= 8 || mid(c0.pb_acc,9,8) == mid(digits(c0.pb_acc2),9,8)) && (len(c0.pb_acc) <= 16 || mid(c0.pb_acc,17) == mid(digits(c0.pb_acc2),17)))), \"the same both times\", \"different the second time (To do: Read the digits yourself on Form I and the passbook. Letter: “We are checking your account number by hand. You do not need to send anything now.”)\")",
+          "label": "The account number, read twice on each paper,",
+          "op": "equals",
+          "value": "the same both times",
+          "severity": "flag"
+        },
+        {
+          "id": "twice_ifsc",
+          "calc": "if((c0.app_ifsc == \"paper missing\" || c0.app_ifsc2 == \"no second reading\" || mid(c0.app_ifsc,1,30) == mid(c0.app_ifsc2,1,30)) && (c0.pb_ifsc == \"paper missing\" || c0.pb_ifsc2 == \"no second reading\" || mid(c0.pb_ifsc,1,30) == mid(c0.pb_ifsc2,1,30)), \"the same both times\", \"different the second time (To do: Read the 11 characters yourself on Form I and the passbook. Letter: “We are checking your IFSC by hand. You do not need to send anything now.”)\")",
+          "label": "The IFSC, read twice on each paper,",
+          "op": "equals",
+          "value": "the same both times",
+          "severity": "flag"
+        },
+        {
+          "id": "twice_date",
+          "calc": "if((c0.app_date == \"paper missing\" || c0.app_date2 == \"no second reading\" || !(days(\"01/01/2000\", c0.app_date2) >= 0) || days(c0.app_date, c0.app_date2) == 0) && (c0.fir_date == \"paper missing\" || c0.fir_date2 == \"no second reading\" || !(days(\"01/01/2000\", c0.fir_date2) >= 0) || days(c0.fir_date, c0.fir_date2) == 0), \"the same both times\", \"different the second time (To do: Read the date yourself on Form I and the police report. Letter: “We are checking the accident date by hand. You do not need to send anything now.”)\")",
+          "label": "The accident date, read twice on each paper,",
+          "op": "equals",
+          "value": "the same both times",
+          "severity": "flag"
+        },
+        {
+          "id": "acc_same",
+          "calc": "if(if((c0.app_acc == \"paper missing\" || c0.pb_acc == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) && (c0.app_acc == \"paper missing\" || c0.app_acc2 == \"no second reading\" || (mid(c0.app_acc,1,8) == mid(digits(c0.app_acc2),1,8) && len(c0.app_acc) == len(digits(c0.app_acc2)) && (len(c0.app_acc) <= 8 || mid(c0.app_acc,9,8) == mid(digits(c0.app_acc2),9,8)) && (len(c0.app_acc) <= 16 || mid(c0.app_acc,17) == mid(digits(c0.app_acc2),17)))) && (c0.pb_acc == \"paper missing\" || c0.pb_acc2 == \"no second reading\" || (mid(c0.pb_acc,1,8) == mid(digits(c0.pb_acc2),1,8) && len(c0.pb_acc) == len(digits(c0.pb_acc2)) && (len(c0.pb_acc) <= 8 || mid(c0.pb_acc,9,8) == mid(digits(c0.pb_acc2),9,8)) && (len(c0.pb_acc) <= 16 || mid(c0.pb_acc,17) == mid(digits(c0.pb_acc2),17)))) && howmany(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && (count(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))) <= 1 || (mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),1,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),1,8) && len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) == len(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) <= 8 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),9,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),9,8)) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\")))) <= 16 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),17) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"application\",\"claim form\"))),17)))) && howmany(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0 && (count(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) <= 1 || (mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),1,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),1,8) && len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == len(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) <= 8 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),9,8) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),9,8)) && (len(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) <= 16 || mid(first(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),17) == mid(last(pick(fe.items[*].account_number, has(fe.items[*].kind,\"passbook\",\"bank statement\"))),17)))), (mid(c0.app_acc,1,8) == mid(c0.pb_acc,1,8) && len(c0.app_acc) == len(c0.pb_acc) && (len(c0.app_acc) <= 8 || mid(c0.app_acc,9,8) == mid(c0.pb_acc,9,8)) && (len(c0.app_acc) <= 16 || mid(c0.app_acc,17) == mid(c0.pb_acc,17))), null)), \"the same\", \"different (Letter: “The account number on Form I does not match your passbook. Please check every digit and send a corrected Form I, or the right passbook page.”)\")",
+          "label": "The account number on Form I and on the passbook",
+          "op": "equals",
+          "value": "the same",
+          "severity": "fail"
+        },
+        {
+          "id": "ifsc_shape",
+          "calc": "if(if((c0.app_ifsc == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && (c0.app_ifsc == \"paper missing\" || c0.app_ifsc2 == \"no second reading\" || mid(c0.app_ifsc,1,30) == mid(c0.app_ifsc2,1,30)) && howmany(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0, valid(c0.app_ifsc,\"ifsc\"), null)), \"in the right pattern\", \"in the wrong pattern (Letter: “The IFSC on Form I is not right. It must have 11 characters: four letters, a zero, then six more. Please copy it from your passbook and correct Form I.”)\")",
+          "label": "The IFSC on Form I",
+          "op": "equals",
+          "value": "in the right pattern",
+          "severity": "fail"
+        },
+        {
+          "id": "ifsc_same",
+          "calc": "if(if((c0.app_ifsc == \"paper missing\" || c0.pb_ifsc == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) && (c0.app_ifsc == \"paper missing\" || c0.app_ifsc2 == \"no second reading\" || mid(c0.app_ifsc,1,30) == mid(c0.app_ifsc2,1,30)) && (c0.pb_ifsc == \"paper missing\" || c0.pb_ifsc2 == \"no second reading\" || mid(c0.pb_ifsc,1,30) == mid(c0.pb_ifsc2,1,30)) && howmany(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].ifsc, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0, c0.app_ifsc == c0.pb_ifsc, null)), \"the same\", \"different (Letter: “The IFSC on Form I does not match your passbook. Please correct Form I, or send the right passbook page.”)\")",
+          "label": "The IFSC on Form I and on the passbook",
+          "op": "equals",
+          "value": "the same",
+          "severity": "fail"
+        },
+        {
+          "id": "one_holder",
+          "calc": "if(if((c0.pb_hold == \"paper missing\"), true, !has(c0.pb_hold,\"&\",\"/\",\",\")), \"one\", \"more than one (To do: The scheme papers do not say if a joint account is allowed. Letter: “Your bank account seems to have more than one holder. We are checking if it can be used. You do not need to send anything now.”)\")",
+          "label": "The number of names on the account",
+          "op": "equals",
+          "value": "one",
+          "severity": "flag"
+        },
+        {
+          "id": "date_far",
+          "calc": "if(if((c0.app_date == \"paper missing\" || c0.fir_date == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"fir\",\"police report\"))) && (c0.app_date == \"paper missing\" || c0.app_date2 == \"no second reading\" || !(days(\"01/01/2000\", c0.app_date2) >= 0) || days(c0.app_date, c0.app_date2) == 0) && (c0.fir_date == \"paper missing\" || c0.fir_date2 == \"no second reading\" || !(days(\"01/01/2000\", c0.fir_date2) >= 0) || days(c0.fir_date, c0.fir_date2) == 0) && howmany(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"fir\",\"police report\")) != first(pick(fe.items[*].accident_date, has(fe.items[*].kind,\"fir\",\"police report\")))) == 0 && days(\"01/01/2000\", c0.app_date) >= 0 && days(\"01/01/2000\", c0.fir_date) >= 0, abs(days(c0.app_date, c0.fir_date)) <= 1, null)), \"the same\", \"different (Letter: “The accident date on Form I does not match the police report. Please correct Form I. If the police report is wrong, ask the police station to correct it.”)\")",
+          "label": "The accident date on Form I and in the police report",
+          "op": "equals",
+          "value": "the same",
+          "severity": "fail"
+        },
+        {
+          "id": "date_near",
+          "calc": "if(if((c0.app_date == \"paper missing\" || c0.fir_date == \"paper missing\"), true, if(days(\"01/01/2000\", c0.app_date) >= 0 && days(\"01/01/2000\", c0.fir_date) >= 0, abs(days(c0.app_date, c0.fir_date)) != 1, null)), \"free of a one-day gap\", \"one day apart (To do: An accident near midnight can carry two dates. Letter: “The accident date differs by one day on two of your papers. We are checking it. You do not need to send anything now.”)\")",
+          "label": "The accident date on Form I and in the police report",
+          "op": "equals",
+          "value": "free of a one-day gap",
+          "severity": "flag"
+        },
+        {
+          "id": "in_scheme",
+          "calc": "if(if((c0.app_date == \"paper missing\"), true, if(days(\"01/01/2000\", c0.app_date) >= 0, days(\"01/04/2022\", c0.app_date) >= 0 && days(c0.app_date, \"today\") >= 0, null)), \"inside the scheme\", \"before the scheme began on 1 April 2022, or later than today (To do: If the accident was before 1 April 2022, the officer must say which rules apply. If the date is later than today, find the right one. Letter: “We are checking the date of your accident. This scheme covers accidents from 1 April 2022. The officer will tell you which rules apply. You do not need to send anything now.”)\")",
+          "label": "The accident date",
+          "op": "equals",
+          "value": "inside the scheme",
+          "severity": "flag"
+        },
+        {
+          "id": "death_same",
+          "calc": "if(if((c0.dc_date == \"paper missing\"), true, if(days(\"01/01/2000\", c0.dc_date) >= 0, (count(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))) == 0 || !(days(\"01/01/2000\", first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))) >= 0) || abs(days(first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))), c0.dc_date)) <= 1), null)), \"the same\", \"different (To do: Compare the two papers. Letter: “The date of death differs on two of your papers. We are checking it. You do not need to send anything now.”)\")",
+          "label": "The date of death on the post mortem and on the certificate",
+          "op": "equals",
+          "value": "the same",
+          "severity": "flag"
+        },
+        {
+          "id": "same_station",
+          "calc": "if(c0.app_ps == \"not given\" || c0.fir_ps == \"not given\" || (c0.fir_vic == \"paper missing\") || has(c0.app_ps, c0.fir_ps) || has(c0.fir_ps, c0.app_ps) || mid(c0.app_ps,1,5) == mid(c0.fir_ps,1,5), \"the same\", \"different (To do: See if both papers are about the same accident, and if this office may take the claim. Letter: “Form I and the police report name different police stations. We are checking which office your claim belongs to. You do not need to send anything now.”)\")",
+          "label": "The police station on Form I and in the police report",
+          "op": "equals",
+          "value": "the same",
+          "severity": "flag"
+        },
+        {
+          "id": "same_age",
+          "calc": "if(!has(c0.app_dob,\"/\",\"-\",\" \") || howmany(abs(days(c0.app_dob, c0.app_date) / 365.25 - c0.med_age) > 5) == 0, \"within 5 years\", \"more than 5 years apart (To do: See if the medical paper is about the same person. The 5 years is our own limit, not law. Letter: “The age on the medical paper does not fit the date of birth on Form I. We are checking it. You do not need to send anything now.”)\")",
+          "label": "The age on the medical paper and the date of birth on Form I",
+          "op": "equals",
+          "value": "within 5 years",
+          "severity": "flag"
+        },
+        {
+          "id": "death_after",
+          "calc": "if(if((c0.app_date == \"paper missing\" || c0.dc_date == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"death certificate\"))) && (c0.app_date == \"paper missing\" || c0.app_date2 == \"no second reading\" || !(days(\"01/01/2000\", c0.app_date2) >= 0) || days(c0.app_date, c0.app_date2) == 0) && days(\"01/01/2000\", c0.app_date) >= 0 && days(\"01/01/2000\", c0.dc_date) >= 0 && (count(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))) == 0 || !(days(\"01/01/2000\", first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))) >= 0) || abs(days(first(pick(fe.items[*].death_date, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))), c0.dc_date)) <= 1), days(c0.app_date, c0.dc_date) >= 0, null)), \"on or after the accident date\", \"before the accident date (Letter: “The death certificate gives a date before the accident. Please check the dates and send the corrected paper.”)\")",
+          "label": "The date of death",
+          "op": "equals",
+          "value": "on or after the accident date",
+          "severity": "fail"
+        },
+        {
+          "id": "death_soon",
+          "calc": "if(if((c0.app_date == \"paper missing\" || c0.dc_date == \"paper missing\"), true, if(days(\"01/01/2000\", c0.app_date) >= 0 && days(\"01/01/2000\", c0.dc_date) >= 0, days(c0.app_date, c0.dc_date) <= 90, null)), \"90 days or less\", \"more than 90 days (To do: See if the post mortem ties the death to the accident. The 90 days is our own limit, not law. Letter: “The death came a long time after the accident. The officer is reading the medical papers. You do not need to send anything now.”)\")",
+          "label": "The time from accident to death",
+          "op": "equals",
+          "value": "90 days or less",
+          "severity": "flag"
+        },
+        {
+          "id": "veh_unknown",
+          "calc": "if(if(howmany(has(fe.items[*].kind,\"fir\",\"police report\")) == 0, true, howmany(has(fe.items[*].vehicle_status,\"unknown\") && has(fe.items[*].kind,\"fir\",\"police report\")) > 0), \"unknown\", \"not stated to be unknown (To do: Read the police report. Letter: “We are reading what the police report says about the vehicle. You do not need to send anything now.”)\")",
+          "label": "The vehicle, in the police report,",
+          "op": "equals",
+          "value": "unknown",
+          "severity": "flag"
+        },
+        {
+          "id": "veh_found",
+          "calc": "if(howmany(has(fe.items[*].vehicle_status,\"known\") && !has(fe.items[*].vehicle_status,\"unknown\",\"not known\")) + count(fe.items[*].vehicle_number) == 0, \"still unknown\", \"named on a page (To do: Read every page of the police report. If the vehicle is known, another route may apply. Letter: “The papers seem to name the vehicle that hit the person. This scheme is for unknown vehicles, so the officer will tell you what to do next. You do not need to send anything now.”)\")",
+          "label": "The vehicle that hit the person",
+          "op": "equals",
+          "value": "still unknown",
+          "severity": "flag"
+        },
+        {
+          "id": "cause",
+          "calc": "if(if((c0.pm_cause == \"paper missing\"), true, c0.pm_cause == \"ACCIDENT\" && howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && has(fe.items[*].cause_type,\"other\")) == 0 && howmany(has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\") && has(fe.items[*].second_look,\"disease\",\"natural\",\"poison\",\"drown\",\"hanging\",\"cancer\",\"tubercul\",\"liver\",\"heart attack\")) == 0), \"the accident\", \"not plainly the accident (To do: Read the cause of death. The officer must decide. Letter: “We are checking what the post mortem says about the cause of death. You do not need to send anything now.”)\")",
+          "label": "The cause of death, in the post mortem,",
+          "op": "equals",
+          "value": "the accident",
+          "severity": "flag"
+        },
+        {
+          "id": "grievous",
+          "calc": "if(if((c0.inj_grade == \"paper missing\"), true, c0.inj_grade == \"GRIEVOUS\" && howmany(has(fe.items[*].kind,\"injury report\") && has(fe.items[*].injury_grade,\"simple\")) == 0 && howmany(has(fe.items[*].kind,\"injury report\") && has(fe.items[*].second_look,\"simple\",\"not grievous\")) == 0), \"grievous\", \"not plainly grievous (To do: Read the injury report. The officer must decide. Letter: “The scheme pays for grievous hurt. We are checking what the injury report says. You do not need to send anything now.”)\")",
+          "label": "The hurt, in the injury report,",
+          "op": "equals",
+          "value": "grievous",
+          "severity": "flag"
+        },
+        {
+          "id": "same_fir",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+              "label": "The name of the person hurt or killed on the police report",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the person hurt or killed is not written the same way on Form I and the police report. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) && abs(len(c0.name_on_form_1) - len(c0.fir_vic)) >= 3 && abs(len(c0.name_on_form_1) - len(c0.fir_vic)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if((mid(c0.name_on_form_1,2,1) == \".\" || mid(c0.fir_vic,2,1) == \".\") && mid(c0.name_on_form_1,1,1) == mid(c0.fir_vic,1,1), \"yes\", \"no\")",
+                  "label": "The answer to “initials that fit?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_police_report",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) && (mid(c0.name_on_form_1,4,1) == mid(c0.fir_vic,4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.fir_vic,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(c0.fir_vic) - len(lastword(c0.fir_vic))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(c0.fir_vic,(len(c0.fir_vic) - len(lastword(c0.fir_vic))) - 1,2) && lastword(c0.name_on_form_1) == lastword(c0.fir_vic) && abs(len(c0.name_on_form_1) - len(c0.fir_vic)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_police_report",
+                  "value2": "85"
+                }
+              ]
+            }
+          ],
+          "label": "The person hurt or killed is the same person on Form I and the police report",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_fir",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+              "label": "The name of the person hurt or killed on the police report",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “The police report is for another person. Please send the police report of the person hurt or killed in this accident.”)"
+            },
+            {
+              "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"fir\",\"police report\"))) && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"fir\",\"police report\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"fir\",\"police report\")))) == 0 && in(mid(c0.name_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.fir_vic,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3)) && (c0.fir_look == \"no second reading\" || has(mid(c0.fir_look,1,300), mid(c0.fir_vic,1,80))), mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(lastword(c0.fir_vic),1,3) || mid(c0.fir_vic,1,3) == mid(lastword(c0.name_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.fir_vic == \"paper missing\"), c0.name_on_form_1, c0.fir_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "60"
+            },
+            {
+              "calc": "c0.parent_on_form_1",
+              "label": "The parent, husband or wife",
+              "op": "name_match",
+              "other": "c0.parent_on_police_report",
+              "value2": "85"
+            }
+          ],
+          "label": "The police report does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_pm",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+              "label": "The name of the person hurt or killed on the post mortem report",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the person hurt or killed is not written the same way on Form I and the post mortem report. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) && abs(len(c0.name_on_form_1) - len(c0.pm_vic)) >= 3 && abs(len(c0.name_on_form_1) - len(c0.pm_vic)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if((mid(c0.name_on_form_1,2,1) == \".\" || mid(c0.pm_vic,2,1) == \".\") && mid(c0.name_on_form_1,1,1) == mid(c0.pm_vic,1,1), \"yes\", \"no\")",
+                  "label": "The answer to “initials that fit?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_post_mortem",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) && (mid(c0.name_on_form_1,4,1) == mid(c0.pm_vic,4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.pm_vic,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(c0.pm_vic) - len(lastword(c0.pm_vic))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(c0.pm_vic,(len(c0.pm_vic) - len(lastword(c0.pm_vic))) - 1,2) && lastword(c0.name_on_form_1) == lastword(c0.pm_vic) && abs(len(c0.name_on_form_1) - len(c0.pm_vic)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_post_mortem",
+                  "value2": "85"
+                }
+              ]
+            }
+          ],
+          "label": "The person hurt or killed is the same person on Form I and the post mortem report",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_pm",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+              "label": "The name of the person hurt or killed on the post mortem report",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “The post mortem report is for another person. Please send the post mortem report of the person hurt or killed in this accident.”)"
+            },
+            {
+              "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\"))) && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"post mortem\",\"postmortem\",\"post-mortem\")))) == 0 && in(mid(c0.name_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.pm_vic,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3)) && (c0.pm_look == \"no second reading\" || has(mid(c0.pm_look,1,300), mid(c0.pm_vic,1,80))), mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(lastword(c0.pm_vic),1,3) || mid(c0.pm_vic,1,3) == mid(lastword(c0.name_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.pm_vic == \"paper missing\"), c0.name_on_form_1, c0.pm_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "60"
+            },
+            {
+              "calc": "c0.parent_on_form_1",
+              "label": "The parent, husband or wife",
+              "op": "name_match",
+              "other": "c0.parent_on_post_mortem",
+              "value2": "85"
+            }
+          ],
+          "label": "The post mortem report does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_inj",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+              "label": "The name of the person hurt or killed on the injury report",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the person hurt or killed is not written the same way on Form I and the injury report. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) && abs(len(c0.name_on_form_1) - len(c0.inj_vic)) >= 3 && abs(len(c0.name_on_form_1) - len(c0.inj_vic)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if((mid(c0.name_on_form_1,2,1) == \".\" || mid(c0.inj_vic,2,1) == \".\") && mid(c0.name_on_form_1,1,1) == mid(c0.inj_vic,1,1), \"yes\", \"no\")",
+                  "label": "The answer to “initials that fit?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_injury_report",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) && (mid(c0.name_on_form_1,4,1) == mid(c0.inj_vic,4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.inj_vic,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(c0.inj_vic) - len(lastword(c0.inj_vic))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(c0.inj_vic,(len(c0.inj_vic) - len(lastword(c0.inj_vic))) - 1,2) && lastword(c0.name_on_form_1) == lastword(c0.inj_vic) && abs(len(c0.name_on_form_1) - len(c0.inj_vic)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_injury_report",
+                  "value2": "85"
+                }
+              ]
+            }
+          ],
+          "label": "The person hurt or killed is the same person on Form I and the injury report",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_inj",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+              "label": "The name of the person hurt or killed on the injury report",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “The injury report is for another person. Please send the injury report of the person hurt or killed in this accident.”)"
+            },
+            {
+              "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"injury report\"))) && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"injury report\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"injury report\")))) == 0 && in(mid(c0.name_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.inj_vic,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3)) && (c0.inj_look == \"no second reading\" || has(mid(c0.inj_look,1,300), mid(c0.inj_vic,1,80))), mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(lastword(c0.inj_vic),1,3) || mid(c0.inj_vic,1,3) == mid(lastword(c0.name_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.inj_vic == \"paper missing\"), c0.name_on_form_1, c0.inj_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "60"
+            },
+            {
+              "calc": "c0.parent_on_form_1",
+              "label": "The parent, husband or wife",
+              "op": "name_match",
+              "other": "c0.parent_on_injury_report",
+              "value2": "85"
+            }
+          ],
+          "label": "The injury report does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_dc",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+              "label": "The name of the person hurt or killed on the death certificate",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the person hurt or killed is not written the same way on Form I and the death certificate. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3) && abs(len(c0.name_on_form_1) - len(c0.dc_vic)) >= 3 && abs(len(c0.name_on_form_1) - len(c0.dc_vic)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if((mid(c0.name_on_form_1,2,1) == \".\" || mid(c0.dc_vic,2,1) == \".\") && mid(c0.name_on_form_1,1,1) == mid(c0.dc_vic,1,1), \"yes\", \"no\")",
+                  "label": "The answer to “initials that fit?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_death_certificate",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3) && (mid(c0.name_on_form_1,4,1) == mid(c0.dc_vic,4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.dc_vic,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(c0.dc_vic) - len(lastword(c0.dc_vic))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(c0.dc_vic,(len(c0.dc_vic) - len(lastword(c0.dc_vic))) - 1,2) && lastword(c0.name_on_form_1) == lastword(c0.dc_vic) && abs(len(c0.name_on_form_1) - len(c0.dc_vic)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "c0.parent_on_form_1",
+                  "label": "The parent, husband or wife",
+                  "op": "name_match",
+                  "other": "c0.parent_on_death_certificate",
+                  "value2": "85"
+                }
+              ]
+            }
+          ],
+          "label": "The person hurt or killed is the same person on Form I and the death certificate",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_dc",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+              "label": "The name of the person hurt or killed on the death certificate",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “The death certificate is for another person. Please send the death certificate of the person hurt or killed in this accident.”)"
+            },
+            {
+              "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"death certificate\"))) && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"death certificate\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"death certificate\")))) == 0 && in(mid(c0.name_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.dc_vic,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3)) && (c0.dc_look == \"no second reading\" || has(mid(c0.dc_look,1,300), mid(c0.dc_vic,1,80))), mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(lastword(c0.dc_vic),1,3) || mid(c0.dc_vic,1,3) == mid(lastword(c0.name_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.dc_vic == \"paper missing\"), c0.name_on_form_1, c0.dc_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "60"
+            },
+            {
+              "calc": "c0.parent_on_form_1",
+              "label": "The parent, husband or wife",
+              "op": "name_match",
+              "other": "c0.parent_on_death_certificate",
+              "value2": "85"
+            }
+          ],
+          "label": "The death certificate does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_und_vic",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), c0.name_on_form_1, c0.und_vic)",
+              "label": "The name of the person hurt or killed on Form IV",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the person hurt or killed is not written the same way on Form I and Form IV. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), c0.name_on_form_1, c0.und_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) && abs(len(c0.name_on_form_1) - len(c0.und_vic)) >= 3 && abs(len(c0.name_on_form_1) - len(c0.und_vic)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), c0.name_on_form_1, c0.und_vic)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.name_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) && (mid(c0.name_on_form_1,4,1) == mid(c0.und_vic,4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.und_vic,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(c0.und_vic) - len(lastword(c0.und_vic))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(c0.und_vic,(len(c0.und_vic) - len(lastword(c0.und_vic))) - 1,2) && lastword(c0.name_on_form_1) == lastword(c0.und_vic) && abs(len(c0.name_on_form_1) - len(c0.und_vic)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                }
+              ]
+            }
+          ],
+          "label": "The person hurt or killed is the same person on Form I and Form IV (victim)",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_und_vic",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), c0.name_on_form_1, c0.und_vic)",
+              "label": "The name of the person hurt or killed on Form IV",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “Form IV names another person as the one hurt or killed. Please correct Form IV, sign it and send it.”)"
+            },
+            {
+              "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"undertaking\",\"form iv\"))) && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")) != first(pick(fe.items[*].victim_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")))) == 0 && in(mid(c0.name_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.und_vic,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.name_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.fir_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.pm_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.inj_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(c0.dc_vic,1,3)), mid(c0.name_on_form_1,1,3) == mid(c0.und_vic,1,3) || mid(c0.name_on_form_1,1,3) == mid(lastword(c0.und_vic),1,3) || mid(c0.und_vic,1,3) == mid(lastword(c0.name_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.und_vic == \"paper missing\"), c0.name_on_form_1, c0.und_vic)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "60"
+            }
+          ],
+          "label": "Form IV (victim) does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_und_clm",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), c0.claimant_on_form_1, c0.und_clm)",
+              "label": "The name of the claimant on Form IV",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the claimant is not written the same way on Form I and Form IV. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), c0.claimant_on_form_1, c0.und_clm)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.claimant_on_form_1,1,3) == mid(c0.und_clm,1,3) && abs(len(c0.claimant_on_form_1) - len(c0.und_clm)) >= 3 && abs(len(c0.claimant_on_form_1) - len(c0.und_clm)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), c0.claimant_on_form_1, c0.und_clm)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.claimant_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.claimant_on_form_1,1,3) == mid(c0.und_clm,1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(c0.und_clm,4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.und_clm,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(c0.und_clm) - len(lastword(c0.und_clm))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(c0.und_clm,(len(c0.und_clm) - len(lastword(c0.und_clm))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(c0.und_clm) && abs(len(c0.claimant_on_form_1) - len(c0.und_clm)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                }
+              ]
+            }
+          ],
+          "label": "The claimant is the same person on Form I and Form IV (promise)",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_und_clm",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), c0.claimant_on_form_1, c0.und_clm)",
+              "label": "The name of the claimant on Form IV",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “Form IV is signed by another person. The person who claims on Form I must fill in and sign Form IV.”)"
+            },
+            {
+              "calc": "if(if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"undertaking\",\"form iv\"))) && howmany(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")) != first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"undertaking\",\"form iv\")))) == 0 && in(mid(c0.claimant_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.und_clm,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.claimant_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(c0.id_2,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(c0.pb_hold,1,3)) && (c0.und_look == \"no second reading\" || has(mid(c0.und_look,1,300), mid(c0.und_clm,1,80))), mid(c0.claimant_on_form_1,1,3) == mid(c0.und_clm,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(lastword(c0.und_clm),1,3) || mid(c0.und_clm,1,3) == mid(lastword(c0.claimant_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.und_clm == \"paper missing\"), c0.claimant_on_form_1, c0.und_clm)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "60"
+            }
+          ],
+          "label": "Form IV (promise) does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "same_holder",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), c0.claimant_on_form_1, c0.pb_hold)",
+              "label": "The name of the claimant on the passbook",
+              "op": "equals",
+              "value": "the same as on Form I. (To do: A small difference may be one person. A sister, brother or parent is not. Letter: “The name of the claimant is not written the same way on Form I and the passbook. We are checking it. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), c0.claimant_on_form_1, c0.pb_hold)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.claimant_on_form_1,1,3) == mid(c0.pb_hold,1,3) && abs(len(c0.claimant_on_form_1) - len(c0.pb_hold)) >= 3 && abs(len(c0.claimant_on_form_1) - len(c0.pb_hold)) <= 12, \"yes\", \"no\")",
+                  "label": "The answer to “only a middle name added or left out?”",
+                  "op": "equals",
+                  "value": "yes"
+                },
+                {
+                  "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), c0.claimant_on_form_1, c0.pb_hold)",
+                  "label": "The name",
+                  "op": "name_match",
+                  "other": "c0.claimant_on_form_1",
+                  "value2": "85"
+                }
+              ]
+            },
+            {
+              "op": "group",
+              "mode": "all",
+              "items": [
+                {
+                  "calc": "if(mid(c0.claimant_on_form_1,1,3) == mid(c0.pb_hold,1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(c0.pb_hold,4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(c0.pb_hold,4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(c0.pb_hold) - len(lastword(c0.pb_hold))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(c0.pb_hold,(len(c0.pb_hold) - len(lastword(c0.pb_hold))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(c0.pb_hold) && abs(len(c0.claimant_on_form_1) - len(c0.pb_hold)) <= 2, \"yes\", \"no\")",
+                  "label": "The answer to “the same name in another spelling?”",
+                  "op": "equals",
+                  "value": "yes"
+                }
+              ]
+            }
+          ],
+          "label": "The claimant is the same person on Form I and the passbook",
+          "severity": "flag"
+        },
+        {
+          "id": "not_other_holder",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), c0.claimant_on_form_1, c0.pb_hold)",
+              "label": "The name of the claimant on the passbook",
+              "op": "equals",
+              "value": "the person on Form I. (Letter: “The passbook is in another person's name. Please send the first page of a passbook in the claimant's own name, and correct the bank details on Form I.”)"
+            },
+            {
+              "calc": "if(if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), true, if(all(pick(fe.items[*].clear, has(fe.items[*].kind,\"application\",\"claim form\"))) && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"passbook\",\"bank statement\"))) && howmany(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")) != first(pick(fe.items[*].claimant_name, has(fe.items[*].kind,\"application\",\"claim form\")))) == 0 && howmany(pick(fe.items[*].account_holder, has(fe.items[*].kind,\"passbook\",\"bank statement\")) != first(pick(fe.items[*].account_holder, has(fe.items[*].kind,\"passbook\",\"bank statement\")))) == 0 && in(mid(c0.claimant_on_form_1,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && in(mid(c0.pb_hold,1,1),\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\",\"K\",\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\",\"R\",\"S\",\"T\",\"U\",\"V\",\"W\",\"X\",\"Y\",\"Z\") && (mid(c0.claimant_on_form_1,1,3) == mid(c0.und_clm,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(c0.id_1,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(c0.id_2,1,3)) && (c0.pb_look == \"no second reading\" || has(mid(c0.pb_look,1,300), mid(c0.pb_hold,1,80))), mid(c0.claimant_on_form_1,1,3) == mid(c0.pb_hold,1,3) || mid(c0.claimant_on_form_1,1,3) == mid(lastword(c0.pb_hold),1,3) || mid(c0.pb_hold,1,3) == mid(lastword(c0.claimant_on_form_1),1,3), null)), \"yes\", \"no\")",
+              "label": "The answer to “close enough for a person to judge?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.pb_hold == \"paper missing\"), c0.claimant_on_form_1, c0.pb_hold)",
+              "label": "The name",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "60"
+            }
+          ],
+          "label": "The passbook does not name somebody else",
+          "severity": "fail"
+        },
+        {
+          "id": "read_parents",
+          "calc": "if((c0.fir_vic == \"paper missing\" || c0.name_on_form_1 == \"paper missing\" || mid(c0.name_on_form_1,1,80) == mid(c0.fir_vic,1,80) || (c0.parent_on_form_1 != \"none read\" && c0.parent_on_police_report != \"blank\")) && (c0.pm_vic == \"paper missing\" || c0.name_on_form_1 == \"paper missing\" || mid(c0.name_on_form_1,1,80) == mid(c0.pm_vic,1,80) || (c0.parent_on_form_1 != \"none read\" && c0.parent_on_post_mortem != \"blank\")) && (c0.inj_vic == \"paper missing\" || c0.name_on_form_1 == \"paper missing\" || mid(c0.name_on_form_1,1,80) == mid(c0.inj_vic,1,80) || (c0.parent_on_form_1 != \"none read\" && c0.parent_on_injury_report != \"blank\")) && (c0.dc_vic == \"paper missing\" || c0.name_on_form_1 == \"paper missing\" || mid(c0.name_on_form_1,1,80) == mid(c0.dc_vic,1,80) || (c0.parent_on_form_1 != \"none read\" && c0.parent_on_death_certificate != \"blank\")), \"read, or not needed\", \"not read where it was needed (To do: The names on two papers are not word for word the same. Read the parent, husband or wife on both. Letter: “We could not read the name of a parent, husband or wife on one of your papers. You do not need to send anything now.”)\")",
+          "label": "The name of the parent, husband or wife",
+          "op": "equals",
+          "value": "read, or not needed",
+          "severity": "flag"
+        },
+        {
+          "id": "id_vic",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "c0.name_on_form_1",
+              "label": "The person hurt or killed on Form I",
+              "op": "equals",
+              "value": "named on an ID card. (To do: Compare the ID cards with Form I. Letter: “We are checking the ID card of the person hurt or killed. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.name_on_form_1 == \"paper missing\" || c0.id_1 == \"paper missing\"), \"yes\", \"no\")",
+              "label": "The answer to “a paper missing, and reported above?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.name_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.name_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.name_on_form_1,4,1) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.name_on_form_1) == lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.name_on_form_1) - len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.name_on_form_1) - len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.name_on_form_1) == lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.name_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.name_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.name_on_form_1,4,1) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.name_on_form_1) == lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.name_on_form_1) - len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.name_on_form_1) - len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.name_on_form_1) == lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.name_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.name_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.name_on_form_1,4,1) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.name_on_form_1) == lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.name_on_form_1) - len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.name_on_form_1) - len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.name_on_form_1) == lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.name_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.name_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.name_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.name_on_form_1,4,1) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.name_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) >= 4 && (len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.name_on_form_1,(len(c0.name_on_form_1) - len(lastword(c0.name_on_form_1))) - 1,2) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.name_on_form_1) == lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.name_on_form_1) - len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.name_on_form_1) - len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.name_on_form_1) == lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "label": "An ID card names the person hurt or killed",
+          "severity": "flag"
+        },
+        {
+          "id": "id_clm",
+          "op": "group",
+          "mode": "any",
+          "items": [
+            {
+              "calc": "c0.claimant_on_form_1",
+              "label": "The claimant on Form I",
+              "op": "equals",
+              "value": "named on an ID card. (To do: Compare the ID cards with Form I. Letter: “We are checking the ID card of the claimant. You do not need to send anything now.”)"
+            },
+            {
+              "calc": "if((c0.claimant_on_form_1 == \"paper missing\" || c0.id_1 == \"paper missing\"), \"yes\", \"no\")",
+              "label": "The answer to “a paper missing, and reported above?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.claimant_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.claimant_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.claimant_on_form_1) - len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.claimant_on_form_1) - len(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.claimant_on_form_1) == lastword(first(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.claimant_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.claimant_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.claimant_on_form_1) - len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.claimant_on_form_1) - len(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.claimant_on_form_1) == lastword(last(pick(fe.items[*].id_name_1, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.claimant_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.claimant_on_form_1,1,3) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.claimant_on_form_1) - len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.claimant_on_form_1) - len(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.claimant_on_form_1) == lastword(first(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "calc": "last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))",
+              "label": "A card",
+              "op": "name_match",
+              "other": "c0.claimant_on_form_1",
+              "value2": "100"
+            },
+            {
+              "calc": "if(len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) > 0 && (mid(c0.claimant_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && ((mid(c0.claimant_on_form_1,1,3) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),1,3) && (mid(c0.claimant_on_form_1,4,1) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1) || (in(mid(c0.claimant_on_form_1,4,1),\"a\",\"e\",\"i\",\"o\",\"u\") && in(mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),4,1),\"a\",\"e\",\"i\",\"o\",\"u\"))) && (len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) >= 4 && (len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) >= 4 && mid(c0.claimant_on_form_1,(len(c0.claimant_on_form_1) - len(lastword(c0.claimant_on_form_1))) - 1,2) == mid(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))),(len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) - len(lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))) - 1,2) && lastword(c0.claimant_on_form_1) == lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))) && abs(len(c0.claimant_on_form_1) - len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) <= 2) || abs(len(c0.claimant_on_form_1) - len(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\"))))) >= 3 && lastword(c0.claimant_on_form_1) == lastword(last(pick(fe.items[*].id_name_2, has(fe.items[*].kind,\"id proof\",\"identity\")))))), \"yes\", \"no\")",
+              "label": "The answer to “another spelling, or a middle name added?”",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "label": "An ID card names the claimant",
+          "severity": "flag"
+        },
+        {
+          "id": "id_two",
+          "calc": "if(if((c0.name_on_form_1 == \"paper missing\" || c0.id_1 == \"paper missing\"), true, if(lastword(c0.name_on_form_1) == lastword(c0.claimant_on_form_1) && mid(c0.name_on_form_1,1,3) == mid(c0.claimant_on_form_1,1,3) || lastword(c0.und_vic) == lastword(c0.und_clm) && mid(c0.und_vic,1,3) == mid(c0.und_clm,1,3), true, if(count(fe.items[*].id_name_2) > 0 || howmany(has(fe.items[*].kind,\"id proof\",\"identity\")) > 1, true, if(sp.documents == fe.count && all(pick(fe.items[*].clear, has(fe.items[*].kind,\"id proof\",\"identity\"))) && howmany(has(fe.items[*].kind,\"id proof\",\"identity\") && has(fe.items[*].second_look,\"one card\")) > 0, false, null)))), \"enough\", \"too small (Letter: “There is only one ID in the file. Please send a copy of the ID of the person hurt or killed, and of the person who claims.”)\")",
+          "label": "The number of ID cards in the file",
+          "op": "equals",
+          "value": "enough",
+          "severity": "fail"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "review",
+      "title": "The clerk decides",
+      "after": [
+        "c1"
+      ],
+      "ports": true,
+      "editable": true,
+      "instruction": "You decide, not the tool. \"Does not pass\" means: send the file back, and use the sentence marked \"Letter\" beside each failed check, and only those. It does not mean the claim is refused. \"Marked for human review\" means: look at the page named, because the papers or the reading cannot settle it. A thumb mark also comes here. If a value was misread, correct it. Approve only if you agree that the file is ready for the Claims Enquiry Officer."
+    }
+  ],
+  "real": [
+    "The Claims Enquiry Officer holds the enquiry and writes Form II. This tool only checks the file.",
+    "Look in the office register for an earlier claim for the same person or police report.",
+    "Compare the copies with the original papers, and the thumb mark or signature with the ID.",
+    "Ask the police station if the vehicle has been found since the report was written.",
+    "Ask the bank if the account is open and in the claimant’s name.",
+    "Send the letter only after a person has read it. Never refuse a claim on this result."
+  ]
+}

@@ -1,0 +1,566 @@
+[
+  {
+    "run": 1,
+    "file": "uv01-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv01-sheets.pdf",
+      "startedAt": 1798395401369,
+      "endedAt": 1798395413995,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395401369,
+          "end": 1798395409537,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395409537,
+          "end": 1798395413994,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. This file is not complete or correct. The most significant issue is that the claimant, Shobha Mahadev Kale, is listed as the wife of Mahadev Shivram Kale, who is the deceased. This is a major error, as the claimant cannot be the same person as the deceased. Additionally, the FIR number (0041/2026) and the post-mortem examination report number (57/2026) are different, which is inconsistent. The death certificate registration number (D-0112) is also different from the FIR number, which is another inconsistency. Furthermore, the bank passbook details on the right page do not match the details on the left page, indicating a possible error in the information provided.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "uv02-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv02-sheets.pdf",
+      "startedAt": 1798395401390,
+      "endedAt": 1798395413012,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395401390,
+          "end": 1798395408823,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395408823,
+          "end": 1798395413011,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO.\n\nThe file is not complete and contains several errors:\n\n1. The claimant's name is inconsistent. The application form (Form I) states \"Farida Salim Shaikh,\" but the injury report (Form IV) lists \"Farida Salim Shaikh\" as the deceased/injured person, while the bank passbook (Form II) shows \"Farida Salim Shaikh\" as the account holder. This discrepancy needs to be resolved.\n\n2. The date of birth is incorrect. The application form lists \"06/04/1991,\" but the injury report states \"34 years, Female,\" which would make the correct date of birth 1992, not 1991.\n\n3. The bank account number is incomplete. The passbook shows \"60214773904468,\" but the application form lists \"60214773904458,\" with the last digit wrong.\n\n4. The FIR number is incorrect. The application form lists \"0078/2026,\" but the injury report shows \"477/2026.\"\n\n5. The injury report is dated 22/02/2026, which is the date of the accident, not the date of examination. The injury report should be dated after the examination.\n\n6. The injury report does not mention the nature of the injury, which is crucial for determining eligibility for compensation.\n\n7. The injury report does not include the medical officer's signature or stamp, which is required for official documentation.\n\nThese errors and omissions need to be corrected before the claim can be processed.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "uv03-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv03-sheets.pdf",
+      "startedAt": 1798395413012,
+      "endedAt": 1798395424734,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395413012,
+          "end": 1798395420891,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395420891,
+          "end": 1798395424734,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The most significant issue is that the claimant's name is inconsistent across the documents. The FIR (Form I) lists the deceased as Sunita Lohar, while the death certificate (Form V) and the post-mortem examination report (Form VII) both identify the deceased as Sunita Lohar, but the compensation claim form (Form IV) incorrectly lists the claimant as Girish Lohar. This discrepancy is a major error that would prevent the claim from being processed. Additionally, the identity cards for both Sunita Lohar and Girish Lohar are present, which further highlights the inconsistency in the claimant's identity.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "uv05-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv05-sheets.pdf",
+      "startedAt": 1798395413995,
+      "endedAt": 1798395423949,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395413995,
+          "end": 1798395420259,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395420259,
+          "end": 1798395423949,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The most significant issue is that the claimant's name is inconsistent across the documents. The First Information Report (FIR) and the Post Mortem Examination Report both list the deceased as \"Bhagwan Eknath Jagtap,\" while the Certificate of Death and the Undertaking for Refund of Claim list the deceased as \"Bhagwan Eknath Jagtap\" (with the father's name as \"S/o Eknath Jagtap\"). This discrepancy in the deceased's name makes the file incomplete and incorrect.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "uv08-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv08-sheets.pdf",
+      "startedAt": 1798395423949,
+      "endedAt": 1798395431848,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395423949,
+          "end": 1798395428668,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395428668,
+          "end": 1798395431848,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO.\n\nThe file is not complete or correct. The most significant issue is that the claimant's name is inconsistent across the documents. The name \"Santosh Vithal Mane\" appears in the first image, but the second image shows \"Santosh Vithal Mane\" as well, while the third image lists \"Santosh Vithal Mane\" as the injured person. However, the fourth image shows \"Santosh Vithal Mane\" as the name of the person who gave the undertaking for refund of claim. This inconsistency suggests a possible error in the claimant's name or a mix-up between different individuals. Additionally, the dates and times of the accident and the FIR are not consistent across the documents, which could indicate errors or omissions in the claim file.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "uv09-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv09-sheets.pdf",
+      "startedAt": 1798395424735,
+      "endedAt": 1798395448548,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395424735,
+          "end": 1798395428933,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395428933,
+          "end": 1798395448548,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO.\n\nThe file is not complete and contains several errors:\n\n1. The FIR number is incorrect. It should be 0337/2026, but it's listed as 0337/2026 in the FIR number field, which is actually correct. However, the FIR number in the FIR section is 0337/2026, which is correct.\n\n2. The FIR number in the FIR section is 0337/2026, which is correct.\n\n3. The FIR number in the FIR section is 0337/2026, which is correct.\n\n4. The FIR number in the FIR section is 0337/2026, which is correct.\n\n5. The FIR number in the FIR section is 0337/2026, which is correct.\n\n6. The FIR number in the FIR section is 0337/2026, which is correct.\n\n7. The FIR number in the FIR section is 0337/2026, which is correct.\n\n8. The FIR number in the FIR section is 0337/2026, which is correct.\n\n9. The FIR number in the FIR section is 0337/2026, which is correct.\n\n10. The FIR number in the FIR section is 0337/2026, which is correct.\n\n11. The FIR number in the FIR section is 0337/2026, which is correct.\n\n12. The FIR number in the FIR section is 0337/2026, which is correct.\n\n13. The FIR number in the FIR section is 0337/2026, which is correct.\n\n14. The FIR number in the FIR section is 0337/2026, which is correct.\n\n15. The FIR number in the FIR section is 0337/2026, which is correct.\n\n16. The FIR number in the FIR section is 0337/2026, which is correct.\n\n17. The FIR number in the FIR section is 0337/2026, which is correct.\n\n18. The FIR number in the FIR section is 0337/2026, which is correct.\n\n19. The FIR number in the FIR section is 0337/2026, which is correct.\n\n20. The FIR number in the FIR section is 0337/2026, which is correct.\n\n21. The FIR number in the FIR section is 0337/2026, which is correct.\n\n22. The FIR number in the FIR section is 0337/2026, which is correct.\n\n23. The FIR number in the FIR section is 0337/2026, which is correct.\n\n24. The FIR number in the FIR section is 0337/2026, which is correct.\n\n25. The FIR number in the FIR section is 0337/2026, which is correct.\n\n26. The FIR number in the FIR section is 0337/2026, which is correct.\n\n27. The FIR number in the FIR section is 0337/2026, which is correct.\n\n28. The FIR number in the FIR section is 0337/2026, which is correct.\n\n29. The FIR number in the FIR section is 0337/2026, which is correct.\n\n30. The FIR number in the FIR section is 0337/2026, which is correct.\n\n31. The FIR number in the FIR section is 0337/2026, which is correct.\n\n32. The FIR number in the FIR section is 0337/2026, which is correct.\n\n33. The FIR number in the FIR section is 0337/2026, which is correct.\n\n34. The FIR number in the FIR section is 0337/2026, which is correct.\n\n35. The FIR number in the FIR section is 0337/2026, which is correct.\n\n36. The FIR number in the FIR section is 0337/2026, which is correct.\n\n37. The FIR number in the FIR section is 0337/2026, which is correct.\n\n38. The FIR number in the FIR section is 0337/2026, which is correct.\n\n39. The FIR number in the FIR section is 0337/2026, which is correct.\n\n40. The FIR number in the FIR section is 0337/2026, which is correct.\n\n41. The FIR number in the FIR section is 0337/2026, which is correct.\n\n42. The FIR number in the FIR section is 0337/2026, which is correct.\n\n43. The FIR number in the FIR section is 0337/2026, which is correct.\n\n44. The FIR number in the FIR section is 0337/2026, which is correct.\n\n45. The FIR number in the FIR section is 0337/2026, which is correct.\n\n46. The FIR number in the FIR section is 0337/2026, which is correct.\n\n47. The FIR number in the FIR section is 0337/2026, which is correct.\n\n48. The FIR number in the FIR section is 0337/2026, which is correct.\n\n49. The FIR number in the FIR section is 0337/2026, which is correct.\n\n50. The FIR number in the FIR section is 0337/2026, which is correct.\n\n51. The FIR number in the FIR section is 0337/2026, which is correct.\n\n52. The FIR number in the FIR section is 0337/2026, which is correct.\n\n53. The FIR number in the FIR section is 0337/2026, which is correct.\n\n54. The FIR number in the FIR section is 0337/2026, which is correct.\n\n55. The FIR number in the FIR section is 0337/2026, which is correct.\n\n56. The FIR number in the FIR section is 0337/2026, which is correct.\n\n57. The FIR number in the FIR section is 0337/2026, which is correct.\n\n58. The FIR number in the FIR section is 0337/2026, which is correct.\n\n59. The FIR number in the FIR section is 0337/2026, which is correct.\n\n60. The FIR number in the FIR section is 0337/2026, which is correct.\n\n61. The FIR number in the FIR section is 0337/2026, which is correct.\n\n62. The FIR number in the FIR section is 0337/2026, which is correct.\n\n63. The FIR number in the FIR section is 0337/2026, which is correct.\n\n64. The FIR number in the FIR section is 0337/2026, which is correct.\n\n65. The FIR number in the FIR section is 0337/2026, which is correct.\n\n66. The FIR number in the FIR section is 0337/2026, which is correct.\n\n67. The FIR number in the FIR section is 0337/2026, which is correct.\n\n68. The FIR number in the FIR section is 0337/2026, which is correct.\n\n69. The FIR number in the FIR section is 0337/2026, which is correct.\n\n70. The FIR number in the FIR section is 0337/2026, which is correct.\n\n71. The FIR number in the FIR section is 0337/2026, which is correct.\n\n72. The FIR number in the FIR section is 0337/2026, which is correct.\n\n73. The FIR number in the FIR section is 0337/2026, which is correct.\n\n74. The FIR number in the FIR section is 0337/2026, which is correct.\n\n75. The FIR number in the FIR section is 0337/2026, which is correct.\n\n76. The FIR number in the FIR section is 0337/2026, which is correct.\n\n77. The FIR number in the FIR section is 0337/2026, which is correct.\n\n78. The FIR number in the FIR section is 0337/2026, which is correct.\n\n79. The FIR number in the FIR section is 0337/2026, which is correct.\n\n80. The FIR number in the FIR section is 0337/2026, which is correct.\n\n81. The FIR number in the FIR section is 0337/2026, which is correct.\n\n82. The FIR number in the FIR section is 0337/2026, which is correct.\n\n83. The FIR number in the FIR section is 0337/2026, which is correct.\n\n84. The FIR number in the FIR section is 0337/2026, which is correct.\n\n85. The FIR number in the FIR section is 0337/2026, which is correct.\n\n86. The FIR number in the FIR section is 0337/2026, which is correct.\n\n87. The FIR number in the FIR section is 0337/2026, which is correct.\n\n88. The FIR number in the FIR section is 0337/2026, which is correct.\n\n89. The FIR number in the FIR section is 0337/2026, which is correct.\n\n90. The FIR number in the FIR section is 0337/2026, which is correct.\n\n91. The FIR number in the FIR section is 0337/2026, which is correct.\n\n92. The FIR number in the FIR section is 0337/2026, which is correct.\n\n93. The FIR number in the FIR section is 0337/2026, which is correct.\n\n94. The FIR number in the FIR section is 0337/2026, which is correct.\n\n95. The FIR number in the FIR section is 0337/2026, which is correct.\n\n96. The FIR number in the FIR section is 0337/2026, which is correct.\n\n97. The FIR number in the FIR section is 0337/2026, which is correct.\n\n98. The FIR number in the FIR section is 0337/2026, which is correct.\n\n99. The FIR number in the FIR section is 0337/2026, which is correct.\n\n100. The FIR number in the FIR section is 0337/2026, which is correct.\n\nThe FIR number in the FIR section is 0337/2026, which is correct.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "uv10-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv10-sheets.pdf",
+      "startedAt": 1798395431848,
+      "endedAt": 1798395442274,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395431848,
+          "end": 1798395438343,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395438343,
+          "end": 1798395442274,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The most significant issue is that the claimant's name is inconsistent across the documents. The First Information Report (FIR) and the Post Mortem Examination Report both list the deceased as \"Vasant Gopal Khade,\" but the Certificate of Death and the Savings Account Passbook identify the claimant as \"Lata Vasant Khade.\" This discrepancy suggests a possible error in the claimant's name, which could invalidate the claim. Additionally, the FIR mentions that the complainant/informant is a night watchman, while the Certificate of Death lists Lata Vasant Khade as the claimant, which may also be inconsistent.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "uv14-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv14-sheets.pdf",
+      "startedAt": 1798395442274,
+      "endedAt": 1798395452447,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395442274,
+          "end": 1798395448939,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395448940,
+          "end": 1798395452446,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The first page of the claim form (Form I) is missing, and the second page (Form IV) is incomplete. The first page should contain the necessary particulars for the claim, including the name of the claimant, address, date of birth, and other relevant details. The second page should include the undertaking for refund of the claim, which is required to be signed by the claimant. Without these pages, the claim cannot be considered complete or correct.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 9,
+    "file": "uv15-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv15-sheets.pdf",
+      "startedAt": 1798395448549,
+      "endedAt": 1798395456317,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395448549,
+          "end": 1798395452842,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395452842,
+          "end": 1798395456317,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The claimant's name is listed as \"Anjali Vijay Rokade\" on the injury report, but the identity card and bank passbook show the name as \"Anjali Vijay Rokade\" with a different father's name (\"W/o Vijay Rokade\" on the injury report vs. \"W/o Vijay Rokade\" on the identity card and bank passbook). This discrepancy in the father's name makes the file inconsistent and incorrect.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 10,
+    "file": "uv20-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv20-sheets.pdf",
+      "startedAt": 1798395452447,
+      "endedAt": 1798395460315,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395452447,
+          "end": 1798395457080,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395457080,
+          "end": 1798395460315,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. The file is not complete or correct. The FIR number is missing from the First Information Report, and the date of death is inconsistent across the documents (21/09/2026 in the FIR and Certificate of Death, but 22/09/2026 in the Post Mortem Examination Report).",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 11,
+    "file": "uv22-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv22-sheets.pdf",
+      "startedAt": 1798395456318,
+      "endedAt": 1798395465260,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395456318,
+          "end": 1798395461458,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395461458,
+          "end": 1798395465260,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO. This file is not complete and correct. The most significant issue is that it contains contradictory information about the deceased person's date of birth. The death certificate (image 3) states the date of birth as 25/04/1991, while the post-mortem examination report (image 4) lists the age as 35 years, which would correspond to a birth year of 1991. However, the death certificate explicitly states the date of death as 23/10/2026. This creates a discrepancy that needs to be resolved. Additionally, the first information report (image 5) mentions a date of birth of 16/04/1995, which further contradicts the other documents. The claim form (image 1) does not provide a date of birth. These inconsistencies need to be addressed before the file can be considered complete and correct.",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 12,
+    "file": "uv24-sheets.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv24-sheets.pdf",
+      "startedAt": 1798395460315,
+      "endedAt": 1798395468539,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395460315,
+          "end": 1798395465043,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395465043,
+          "end": 1798395468539,
+          "status": "done",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "NO.\n\nThe file is not complete or correct. The most significant issue is that the FIR number is incorrect. The FIR number listed in the First Information Report (Form I) is 0132/2026, but the correct FIR number should be 0133/2026. This error is evident from the discrepancy between the FIR number mentioned in the FIR details and the FIR number provided in the First Information Report.\n\nAdditionally, there are other minor inconsistencies and potential errors in the document:\n\n1. The FIR number in the First Information Report (Form I) is 0132/2026, but the correct FIR number should be 0133/2026.\n2. The FIR number in the First Information Report (Form I) is 0132/2026, but the correct FIR number should be 0133/2026.\n3. The FIR number in the First Information Report (Form I) is 0132/2026, but the correct FIR number should be 0133/2026.\n\nThese discrepancies need to be corrected to ensure the accuracy and completeness of the claim file.",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

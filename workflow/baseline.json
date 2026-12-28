@@ -1,0 +1,36 @@
+{
+  "name": "Agyat Vahan baseline: one question",
+  "version": 2,
+  "blocks": [
+    {
+      "id": "d1",
+      "type": "document",
+      "title": "The scanned claim file, one PDF for each claim",
+      "expected": "",
+      "verify": false,
+      "batch": true,
+      "after": []
+    },
+    {
+      "id": "q",
+      "type": "ask",
+      "title": "One question",
+      "doc": "d1",
+      "after": [
+        "d1"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "onError": {
+        "mode": "continue",
+        "retries": 0
+      },
+      "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO."
+    }
+  ],
+  "real": [
+    "A person marks each answer by hand against the expected fault."
+  ]
+}

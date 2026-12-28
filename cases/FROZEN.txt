@@ -1,0 +1,413 @@
+Test cases frozen before any run on Patram.
+
+File:    cases.json (297425 bytes)
+SHA-256: 8690e9c095b3f8ebd4d193a238f27227ac2ed6ffe19618e199cba4338f154921
+Time:    25 December 2026, 14:18:37 IST
+
+cases.csv is a shorter view of the same cases.
+SHA-256 of cases.csv: 1724bf558be93366a759d00a872d78411e80297db5c07dd2d6f57a513974db55
+
+At this time nothing had been run on Patram. The checks had been tried offline, on the correct readings from this file, to make sure the expected endings can be reached.
+If a case or an expected answer changes after this, do not edit this note. Write a new one, and say in the write-up what changed and why.
+
+------------------------------------------------------------
+Note 2, 25 December 2026, 16:33:50 IST
+
+The test files and one part of the answers were changed today, and frozen again. Nothing had been run on Patram when this was written, so no result could have guided the changes. No expected ending changed. The planned reason for each ending is the same.
+
+What changed, and why:
+- An outside review found that Form I in UV01 and in trial T1 was signed before the 2026 form began on 2 March 2026. The dates are now 16/03/2026 and 12/03/2026.
+- The files looked too much alike. Pages now come in another order in UV03, UV07, UV16, UV18 and UV22. UV08 has one page fed in sideways. UV19 has its two ID cards on two sheets. T2 has a police report of two pages. The stories, the people who reported the accident and the injuries now differ more.
+- The blur in UV13 and T5 now covers the page the way a moved phone does, and is not a patch on the number.
+- Two police reports (UV10 and UV22) spoke of a death that had not happened when they were written. They now speak of an injury.
+- Three more values are read and scored: police station, age or date of birth, and whether the page says it goes on. The workflow has new checks for these, and for two pages of the same kind that do not agree. It now reads 10 pages, not 8.
+
+What the workflow was tried on before this note: the correct readings from these files and made-up misreadings, offline, with no model.
+
+After the 6 trial files have been run, the workflow may be changed once. If it is, a third note below will give its new SHA-256. The 24 files and their answers must not change again.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+8c56eee0d0647856ea0560d32b496502a30ebee271841a62edb999a6afdd9fd5  workflow/agyat-vahan.json
+71eadaa31d1f1da7a67eace8af876f35e9ab782b728209df090eeefba805ea9e  workflow/agyat-vahan-short.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+
+------------------------------------------------------------
+Note 3, 27 December 2026, 23:04:45 IST
+
+Shorter questions, before any page was read. On 27 December 2026 at about 23:01 IST the first trial file, T1, was started twice on Patram. The site refused every question with the error "String should have at most 4000 characters": ours had 5,150. No page was read and no credits were used, so no result could have guided this change.
+
+What changed: only the wording of the 26 questions asked about each page. They now have 3,968 characters together. What is asked for, the names of the values, all 100 checks, the endings, the sentences for the letter, the 24 files and their answers are the same. The same was done in the shorter backup workflow, which was 4,060 long.
+
+The rule of note 2 still holds: after the 6 trial files have been run, the workflow may be changed once. If it is, a fourth note will give its new SHA-256.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+ba185820a9563079bc99414bba30744d8e85fd1aad8a586cd17b97ee31999f27  workflow/agyat-vahan.json
+1bc373265e22bf066e386fac0024c64b27245ccba2831f34d876ade8803a0b6b  workflow/agyat-vahan-short.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+
+------------------------------------------------------------
+Note 4, 27 December 2026, 23:37:46 IST
+
+The one change after the trials. On 27 December 2026 the six trial files were run once each on Patram with the workflow of note 3: T1 at about 23:05 IST, T2 to T6 at about 23:10. None of the 24 test files has been opened in Patram.
+
+What the trials showed. All 26 pages were named right. Of 213 scored values 193 were right, 12 were not read and 8 were wrong.
+- Asked to choose UNKNOWN or KNOWN, Patram left the answer empty on all 5 pages that call the vehicle unknown.
+- Asked if a page can be read, it left the answer empty on all 5 claim forms, and said yes to the one blurred page.
+- It read one of three handwritten IFSC codes wrong.
+- It kept "S/o" or "W/o" in front of a parent's name, and gave Hindi names in Hindi letters.
+- The four second readings of the same page never caught a mistake. In three files (T1, T2 and T5) they raised a false alarm.
+So T1, a clean file, and T2, a file with a fault, both ended LOOK. The expected endings were READY and SEND BACK.
+
+What changed, once, in workflow/agyat-vahan.json. The version of the trials is kept as workflow/first-version.json.
+- 25 questions about each page, not 26, and 85 checks, not 100. The second readings are gone.
+- Three new questions. Two ask Patram to copy words and not to choose one: the words that say which vehicle hit the person, and the cause of death or the nature of the injury. One asks if the claim form was filled in by hand.
+- The wording is plainer for: clear, victim_name, victim_parent, account_holder, vehicle_status, signature, victim_age.
+- The checks now read the copied words. If a claim form was filled in by hand and its IFSC does not fit, a person looks first. The same parent with and without "S/o" counts as the same.
+- The shorter backup workflow is gone.
+The 24 files, their answers and score.py are the same as in note 3.
+
+What was run with the new version. T1 again at about 23:25: READY, as expected, 45 of 47 values right, none wrong. Then, at about 23:35, one extra page, because no trial page had an empty signature space: a typed claim form without a signature (results/extra-page). Patram left that answer empty, so the check asks a person to look, and does not send the form back. On the 8 trial pages with a signature or a thumb mark it had named the right one each time. One empty page is too little to build a rule on, so nothing was changed after it.
+
+The workflow does not change any more. The first run of each of the 24 files counts.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+44410580e0310e373f554057acefa48c39b784c72c7f61c50238570f99aa9ac1  workflow/agyat-vahan.json
+ba185820a9563079bc99414bba30744d8e85fd1aad8a586cd17b97ee31999f27  workflow/first-version.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+
+------------------------------------------------------------
+Note 5, 27 December 2026, 23:46:21 IST
+
+The comparison with one single question. On 27 December 2026 at about 23:44 IST the baseline was started on its 12 files. The site refused all 12: "A question can include up to 4 pages." Our files have 5 to 8 pages. No question was answered and no credits were used, so no result could have guided this change.
+
+What changed: the same 12 files were laid out again with two pages on each sheet (cases/sheets, made by cases/make/sheets.py). The pages are the same pictures at the same size. The question is the same. Now one question sees the whole file. On a sheet each page may reach the model smaller than in the main workflow. We could not avoid that.
+
+The main workflow had read each of the 24 files once before this note, between 23:38 and 23:43. Its questions and checks have not changed since note 4.
+
+The shorter backup workflow is in the folder again, as it was in note 3, because score.py looks for every file on these lists. It was never used.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+462c1303f3a6ea1445d5d67c20c3c86b6fcc47f915f5d53f4e5b251fb414613a  cases/sheets/uv01-sheets.pdf
+adce7b61f450963cc2cba769878486c59388d27962b06d0bd90aadf831f627bc  cases/sheets/uv02-sheets.pdf
+830daddd8104362be39b6b63c7e10dafe95c0af0708171ab0fe1b3199103e472  cases/sheets/uv03-sheets.pdf
+282c82adeb871c3695525d995856a262bddb417201758d888ffc6c484ca7453d  cases/sheets/uv05-sheets.pdf
+5d9f9d758b58e6c9111162fe60a6b6a6c6950a61c29979632a6f5d95fb3b570d  cases/sheets/uv08-sheets.pdf
+c41c902c2b5c8e20ec74ab51bc366c8911032f71b227fb42b9be4e6d2944eff6  cases/sheets/uv09-sheets.pdf
+fe0d474a7c877f7029ff6c85c912432b1dbc79b6cd5eab46a510994901610722  cases/sheets/uv10-sheets.pdf
+b971589401d01d645dc9ca51d02b1ff2cfe56465cb35d56f5439d5ed3eb3d804  cases/sheets/uv14-sheets.pdf
+e73e694fc0c6b5690fa77456b17dc8717b88541b3b4a8c68f7a43ab0eccf66e6  cases/sheets/uv15-sheets.pdf
+ab1c4688538ca3dd08687e576ba5425a7cbfb83a38ce76757018251840a04efe  cases/sheets/uv20-sheets.pdf
+107f4ad14b8c5d7c61cc2e4997087e7ad604c1b067aa888ecc1bb3564ad69444  cases/sheets/uv22-sheets.pdf
+860b3e1e95b3e4b463634bf18fadb824209e0d3afc3696a50e4bee31bdbd6917  cases/sheets/uv24-sheets.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+44410580e0310e373f554057acefa48c39b784c72c7f61c50238570f99aa9ac1  workflow/agyat-vahan.json
+ba185820a9563079bc99414bba30744d8e85fd1aad8a586cd17b97ee31999f27  workflow/first-version.json
+1bc373265e22bf066e386fac0024c64b27245ccba2831f34d876ade8803a0b6b  workflow/agyat-vahan-short.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+
+------------------------------------------------------------
+Note 6, 28 December 2026, 00:53:11 IST
+
+Version 2 of the workflow, by itself. Version 1, its test and its result stay as they are.
+
+What we had seen. Version 1 read each of the 24 files once (note 4; 27 December 2026, 23:38 to 23:43 IST). It stopped all 15 files with a fault, but also 7 of the 9 correct ones, all for a person to look at.
+
+What changed, in workflow/agyat-vahan-2.json, which workflow/build2.py makes. The 25 questions to Patram are the same, word for word. The 85 checks have the same names and the same endings. Only what they accept is different:
+- Bank code on Form I. Letters and digits that look alike in handwriting (2 and Z, 5 and S, 0 and O, 1 and I, 8 and B, 6 and G) count as the same. Patram read 7 of 17 handwritten codes wrong, and 5 of them only in this way. The code is compared with the printed one in the passbook.
+- Names on Form I. The person and the parent stand on one line. If Patram gives them the other way round or loses the first name, the checks put that right, but only where another paper, or the claimant's own name on the same form, settles it.
+- Signature. Any words read in the signature space count. No answer, or a thumb mark, goes to a person. The word BLANK sends the form back.
+- A page that Patram calls unclear stops the file only if a main value on it is missing.
+- More words count as an unknown vehicle, such as "number not noted".
+- Names are compared more strictly, letter by letter. While we tried version 2 with made-up readings, we found that version 1 takes the paper of a brother or a sister for the right one if the first names begin alike and the father is the same, such as Sunil and Sunita. None of the 24 files has this fault, so the test did not show it. Of 1,360 made-up files with it, version 1 stopped 387 and version 2 all.
+
+What version 2 was tried on, without Patram: the right readings of the 24 files, made-up faults and reading mistakes (bench/rule-test-results-2.txt), and the readings Patram had given of the 24 files (bench/replay-version-2.txt: 15 of 15 files with a fault stopped, 2 of 9 correct ones). We had seen those readings when we wrote the checks. So this is no test.
+
+Version 2 has not read any page on Patram. A second set of 15 fresh files is being made for its test by an AI agent that was not told any result. We have seen how many files and pages it has, and nothing else. The next note will freeze it. After that neither version 2 nor the second set changes.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+462c1303f3a6ea1445d5d67c20c3c86b6fcc47f915f5d53f4e5b251fb414613a  cases/sheets/uv01-sheets.pdf
+adce7b61f450963cc2cba769878486c59388d27962b06d0bd90aadf831f627bc  cases/sheets/uv02-sheets.pdf
+830daddd8104362be39b6b63c7e10dafe95c0af0708171ab0fe1b3199103e472  cases/sheets/uv03-sheets.pdf
+282c82adeb871c3695525d995856a262bddb417201758d888ffc6c484ca7453d  cases/sheets/uv05-sheets.pdf
+5d9f9d758b58e6c9111162fe60a6b6a6c6950a61c29979632a6f5d95fb3b570d  cases/sheets/uv08-sheets.pdf
+c41c902c2b5c8e20ec74ab51bc366c8911032f71b227fb42b9be4e6d2944eff6  cases/sheets/uv09-sheets.pdf
+fe0d474a7c877f7029ff6c85c912432b1dbc79b6cd5eab46a510994901610722  cases/sheets/uv10-sheets.pdf
+b971589401d01d645dc9ca51d02b1ff2cfe56465cb35d56f5439d5ed3eb3d804  cases/sheets/uv14-sheets.pdf
+e73e694fc0c6b5690fa77456b17dc8717b88541b3b4a8c68f7a43ab0eccf66e6  cases/sheets/uv15-sheets.pdf
+ab1c4688538ca3dd08687e576ba5425a7cbfb83a38ce76757018251840a04efe  cases/sheets/uv20-sheets.pdf
+107f4ad14b8c5d7c61cc2e4997087e7ad604c1b067aa888ecc1bb3564ad69444  cases/sheets/uv22-sheets.pdf
+860b3e1e95b3e4b463634bf18fadb824209e0d3afc3696a50e4bee31bdbd6917  cases/sheets/uv24-sheets.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+44410580e0310e373f554057acefa48c39b784c72c7f61c50238570f99aa9ac1  workflow/agyat-vahan.json
+ba185820a9563079bc99414bba30744d8e85fd1aad8a586cd17b97ee31999f27  workflow/first-version.json
+1bc373265e22bf066e386fac0024c64b27245ccba2831f34d876ade8803a0b6b  workflow/agyat-vahan-short.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+9c218b43b09382e6dcefd6525862c36e1c84aee02cd02af95b9958d2e4c63cc9  workflow/agyat-vahan-2.json
+
+------------------------------------------------------------
+Note 7, 28 December 2026, 01:13:46 IST
+
+The second set: 15 fresh claim files for version 2 of the workflow, which is the one of note 6, unchanged. Patram has not seen any of them.
+
+Who made them. An AI agent, between 23:57 on 27 December and 01:10 on 28 December 2026. It knew the rules for the claims, the list of checks with the name rules and their weak points, and the files of the first set. It was not given the results of the first test and did not open them. 96 pages: 7 correct files and 8 with one planned fault each, 4 to send back and 4 for a person.
+
+Who checked them. A second AI agent read every page as a clerk would and wrote down its own ending for each file (second-set/clerk.md). The planned endings had been in its order, so this is weak proof for the endings and a real check of the pages. After it, one date on page 1 of SS07 was drawn again with more space, because a 1 and the stroke beside it ran together. No answer was changed. docs/RULES.md now says in so many words that only the number of the vehicle that hit counts, not that of a helper or of the injured person. That was its meaning from the start, see UV08.
+
+What we know before the run. With every page read perfectly, version 2 gives the expected ending for 13 of the 15 files. It would stop two correct ones: SS05 ("K. Murugesan" for Murugesan Kandasamy) and SS07 ("Nirmal Ch. Das" for Nirmal Chandra Das), because its name rule does not know initials and short forms. We found this after note 6. Neither version 2 nor the files were changed for it.
+
+How it will be scored. The first run of each file counts, whatever comes out. second-set/score_second.py uses score.py of the first test without a change. The plain question of the first test (workflow/baseline.json) is asked once about all 15 files, with two pages side by side on a sheet (second-set/sheets), as in note 5. The scorer was tried with pretend results, which are not kept.
+
+SHA-256 of each file:
+9daad4202a80cf07d36504f8fc544d97d8229eb660cd897953914a03122b0bd7  cases/cases.json
+49342a9360ccd2634bfc0119bf8c59062ac72724b8a68b9a9af1c4f4d6cc364f  cases/cases.csv
+571ccb01f891095e75c60965a2e2fd86a528f2e41d361fdafce01564c1642c25  cases/truth.json
+fc309bf54ccb1eaa3b62d803dec2c04c0bd3b926606284296425f5a0c1a6aa1f  cases/files/uv01.pdf
+05664ee36d90b3639961475abb9cb3c68eb0395d0b984febf5dc5fc009a4ef18  cases/files/uv02.pdf
+70603823f9bd8606ba09ceadd76a3e23aa0fc1f7b3caa4d5613af4c42831b05f  cases/files/uv03.pdf
+26824aff3d69688398754c490e458097dd5a55c4e1a5aac92962e1cc54f10462  cases/files/uv04.pdf
+df05820b957d1fb9ce89d0781e9c3b47d934145b69b17a3e07e071b9cecae657  cases/files/uv05.pdf
+8eab21e83b03b734df6e6c934364b57c009d89ff47e311fd123a5a575013302a  cases/files/uv06.pdf
+2e6c89f0bdebe4f91ee9387d77088f1bb8699b7a54fb1634847e177f115b49e9  cases/files/uv07.pdf
+e7ff715990f93c4fcfdbbf93745915bf30bf49aa3872959471a9ad9eaa677046  cases/files/uv08.pdf
+f5ee392b37010bd1dfdd7e47f4b260f693836124c88c780e876876eabdbf31a7  cases/files/uv09.pdf
+c7267dbf7e36109ada6293da4d8b902958fc5b32ef319e87d56f9faff3dc7e1e  cases/files/uv10.pdf
+93805ddba3b0731a9c84a15b5fa21f978c780939007232fb1d420f721de99b5c  cases/files/uv11.pdf
+717472f7cd025760f35f699d77ca60da7b46fcb37168ad643f4cd88f47edf6b2  cases/files/uv12.pdf
+e8803dd936c2a9fcab8f202d3dc39aa7e7caff6b7c80485cb340e038a06cc2b6  cases/files/uv13.pdf
+c734b6cd7800a9c6c3e0c671d806ffa9cb70739c1886541201b8366b2e3d1b21  cases/files/uv14.pdf
+e8d9a70ba46e88d1625c59971315c12993d0fbdf72cf937b06db407952ea6676  cases/files/uv15.pdf
+ecdcb938a423c0a1a7c26813d8d66be92df78283ecbb50c1dc505f6092d9f170  cases/files/uv16.pdf
+7120d485411ced4ff33a683b9a625f947d7979fb42130f4daf408c7b1ab25c2c  cases/files/uv17.pdf
+20ca16d336d8016b90824c887fd988a70c62c3915ce8417408e0ab4c2595c107  cases/files/uv18.pdf
+72afe05ef205b2ac57624bd51520528c596f413e4e189a3e30d009e4469eac19  cases/files/uv19.pdf
+4e49a68553c0b4582586e86efc5972cc338c3074f5e8b1f7459860dd32f2fb67  cases/files/uv20.pdf
+5bda8de58a351ac6fc23c6f9f5bb1d3195d95d8b1e199a8ec4297b7715f00a0c  cases/files/uv21.pdf
+e17ed9c0ed517a66268f3a632ea684d441568fd0ce16a26ea95e9a10cc9f6341  cases/files/uv22.pdf
+40a13732ad060510f38a6844a95cceba9226836dbc20d9103b23d9f7dd0d96cf  cases/files/uv23.pdf
+b0ab90fde24a4925865d63af320dc7272314730b7b344cd62a8a2b4049f08312  cases/files/uv24.pdf
+462c1303f3a6ea1445d5d67c20c3c86b6fcc47f915f5d53f4e5b251fb414613a  cases/sheets/uv01-sheets.pdf
+adce7b61f450963cc2cba769878486c59388d27962b06d0bd90aadf831f627bc  cases/sheets/uv02-sheets.pdf
+830daddd8104362be39b6b63c7e10dafe95c0af0708171ab0fe1b3199103e472  cases/sheets/uv03-sheets.pdf
+282c82adeb871c3695525d995856a262bddb417201758d888ffc6c484ca7453d  cases/sheets/uv05-sheets.pdf
+5d9f9d758b58e6c9111162fe60a6b6a6c6950a61c29979632a6f5d95fb3b570d  cases/sheets/uv08-sheets.pdf
+c41c902c2b5c8e20ec74ab51bc366c8911032f71b227fb42b9be4e6d2944eff6  cases/sheets/uv09-sheets.pdf
+fe0d474a7c877f7029ff6c85c912432b1dbc79b6cd5eab46a510994901610722  cases/sheets/uv10-sheets.pdf
+b971589401d01d645dc9ca51d02b1ff2cfe56465cb35d56f5439d5ed3eb3d804  cases/sheets/uv14-sheets.pdf
+e73e694fc0c6b5690fa77456b17dc8717b88541b3b4a8c68f7a43ab0eccf66e6  cases/sheets/uv15-sheets.pdf
+ab1c4688538ca3dd08687e576ba5425a7cbfb83a38ce76757018251840a04efe  cases/sheets/uv20-sheets.pdf
+107f4ad14b8c5d7c61cc2e4997087e7ad604c1b067aa888ecc1bb3564ad69444  cases/sheets/uv22-sheets.pdf
+860b3e1e95b3e4b463634bf18fadb824209e0d3afc3696a50e4bee31bdbd6917  cases/sheets/uv24-sheets.pdf
+f87f8c5a4069ceacbd09c033e26002e27ef0399cfa88713b830530d96f4a32c3  cases/trial/t1.pdf
+690c6991fdb34422641e6d68f73be76a46cdc35fcbbf5220e94fa01588ec89ff  cases/trial/t2.pdf
+ad112cfeb6729f703a41646f932072e1b071c9401488efb7c8406b0e2f62be86  cases/trial/t3.pdf
+95c393fba329f065e68c69ab64cfbf189a7693d2599ca78f78d5c9d2a269b44a  cases/trial/t4.pdf
+5f73aadc2998c2d19b28edaad08cc553d400965b3d5dc014b87d2229e5d0050c  cases/trial/t5.pdf
+ad523814bedf925fe8b7ac4d24e546bf37e1681271db6ca97dfd3ad51e851591  cases/trial/t6.pdf
+44410580e0310e373f554057acefa48c39b784c72c7f61c50238570f99aa9ac1  workflow/agyat-vahan.json
+ba185820a9563079bc99414bba30744d8e85fd1aad8a586cd17b97ee31999f27  workflow/first-version.json
+1bc373265e22bf066e386fac0024c64b27245ccba2831f34d876ade8803a0b6b  workflow/agyat-vahan-short.json
+a4f04cf288cb5d60c3dc1f09890ac6202c1777a745b8abae1d79483bdd2c1bf9  workflow/baseline.json
+a196c68d8603d2bf82b49c31b6091d70bbe2152edbcf47aaae1820a501723e7a  score.py
+9c218b43b09382e6dcefd6525862c36e1c84aee02cd02af95b9958d2e4c63cc9  workflow/agyat-vahan-2.json
+de2df128fb52be181b83f66a83aa1e053b9130753e6e273aac93197c5b85e011  second-set/cases.json
+80d825a80fd16112d3a1fe9da11b9ecbddd70c387bf1efab622d8f0893ed0e09  second-set/cases.csv
+1fe9f510cb16b4cc1b295afeac6e41ebaaff94ae1943d1486f27f3f4477beb21  second-set/truth.json
+1f412925a81b7430545e30941dc7b14a837656a5e38150f860237946227e94b7  second-set/score_second.py
+d2921547c531bcbfd5447148be0b75743ba8707aee0e2007865383e8ad64f243  second-set/files/ss01.pdf
+2d9a97c8329b2cea0e03c2ca4e41eea27878737ebadd49b53934f281f73feca8  second-set/files/ss02.pdf
+9fa711e303a90acd30d47ffc7cc6e09272f4fa513b6c2ddbdcb58d5af42bd1a3  second-set/files/ss03.pdf
+f0afd559549d575c548565fb209abdfd0565f9818cd1d00220b74fb828d7f68f  second-set/files/ss04.pdf
+e2e953846aba5d23cd1f6f777d8820e5f5753cb5242d7dde401ea5c4471b2f66  second-set/files/ss05.pdf
+6649b9b5ec7ede46f27167bf5671b57ec9facb7dfab445f4197108c4ecea11aa  second-set/files/ss06.pdf
+3a3fc901ef54d3bb45270bfc393d3558d89073eca8f9cdd3d0a61327839d230e  second-set/files/ss07.pdf
+2ef21f7698721d0d5e42ff6c669f9d16123491f61954e7b178de79e2de5f2f80  second-set/files/ss08.pdf
+de287b0a52bf44f06386fc7a5263536cb0f2d696a6620e96c677ef51430f7285  second-set/files/ss09.pdf
+4f9c803667d450eeb65cb626592f2f86c6d07ed212c4e92c2a49812c373d2a92  second-set/files/ss10.pdf
+f0d981c521c67330c0a53e9ea138fb9f6885792981cac4fd1c8055d21b38962e  second-set/files/ss11.pdf
+93be077caf5d63fd0c6c35654a45ea2dc38632909747ff3d9364abfb39f50f5f  second-set/files/ss12.pdf
+a173c73c627a6d25d746c9f6e54343d22493ee698553aac5b2ada5a4ff8bb725  second-set/files/ss13.pdf
+ac156d9dda0bb642cec6590cfdd0383e703e132aad7baf500e8e880a4077ed4a  second-set/files/ss14.pdf
+61424fa67a1d205816026d136254fddb7b66111e8f35fc8f7f82df8d1e203d04  second-set/files/ss15.pdf
+33e140621d4bf7293dfab8dc5a60d2e227122b8437baec95e2b0d0c4fc6da39a  second-set/sheets/ss01-sheets.pdf
+26c893b87704249d9fa1819501d94861401751c7cfe644660836a298e3dcee34  second-set/sheets/ss02-sheets.pdf
+dbb74c1a9dba37527befebb0c6dd715cac23d21824a261c12ad1bb68e31c88e6  second-set/sheets/ss03-sheets.pdf
+47e01ba772655b11217f9beb3ee352c1b0fafe32b4aa94efac346d89e4770998  second-set/sheets/ss04-sheets.pdf
+58d253bc5ecd9ccde2959e3751a83cafb1a7bfa7ec0bf2c902371c1796e94595  second-set/sheets/ss05-sheets.pdf
+9c12b5ddd037dda9150bbc70b4baad6ac80cd5a5a6d8d2715b98ecd53b9f3a54  second-set/sheets/ss06-sheets.pdf
+4b3b5053a96fda3bec69cd92ff83d98d63e57bc3a13a962786c5b60bbe7677f1  second-set/sheets/ss07-sheets.pdf
+56a3b02b651f207eb5079f1cc661193de509c62a8c20a5fcde547c7e61ef6054  second-set/sheets/ss08-sheets.pdf
+00494934681b1f4f8dbce338b8e9aaf9dd093fb4014c05306b5c37de49a576c2  second-set/sheets/ss09-sheets.pdf
+43be2fb9aac2ab85caf0bb09938cadbf7be5b1cdeb0c35c5b41eb10d87612d6c  second-set/sheets/ss10-sheets.pdf
+814fdc9c0997e6fc14d8f1659acf728fe4bc1e329c0fc675a5f89d0911453984  second-set/sheets/ss11-sheets.pdf
+bf1773688c2f774c443eadd01d94c59b5b17a988734dc55dccb23cb566c58677  second-set/sheets/ss12-sheets.pdf
+671f648725a92515f7ada39fa2f720b9261194bed1a2f4506162d53b991a8f2a  second-set/sheets/ss13-sheets.pdf
+a748cf00f31d22259d093a9a1566d93359c91edb68793bdcbc779493ac3fd063  second-set/sheets/ss14-sheets.pdf
+b0ce7c57953453e876fb40fab7745f43171090b2fd8c4913efac8fe7b1bafef5  second-set/sheets/ss15-sheets.pdf

@@ -1,0 +1,578 @@
+[
+  {
+    "run": 1,
+    "file": "uv01.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv01.pdf",
+      "startedAt": 1798395243480,
+      "endedAt": 1798395253822,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395243480,
+          "end": 1798395253461,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395253461,
+          "end": 1798395253822,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "uv02.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv02.pdf",
+      "startedAt": 1798395243485,
+      "endedAt": 1798395252882,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395243485,
+          "end": 1798395252543,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395252543,
+          "end": 1798395252882,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "uv03.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv03.pdf",
+      "startedAt": 1798395252882,
+      "endedAt": 1798395260547,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395252883,
+          "end": 1798395260252,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395260252,
+          "end": 1798395260547,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "uv05.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv05.pdf",
+      "startedAt": 1798395253822,
+      "endedAt": 1798395260710,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395253822,
+          "end": 1798395260414,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395260414,
+          "end": 1798395260710,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "uv08.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv08.pdf",
+      "startedAt": 1798395260548,
+      "endedAt": 1798395265206,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395260548,
+          "end": 1798395264909,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395264909,
+          "end": 1798395265206,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "uv09.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv09.pdf",
+      "startedAt": 1798395260710,
+      "endedAt": 1798395265596,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395260711,
+          "end": 1798395265297,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395265297,
+          "end": 1798395265596,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "uv10.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv10.pdf",
+      "startedAt": 1798395265206,
+      "endedAt": 1798395271145,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395265206,
+          "end": 1798395270858,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395270858,
+          "end": 1798395271145,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "uv14.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv14.pdf",
+      "startedAt": 1798395265596,
+      "endedAt": 1798395271461,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395265596,
+          "end": 1798395271164,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395271164,
+          "end": 1798395271461,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 9,
+    "file": "uv15.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv15.pdf",
+      "startedAt": 1798395271146,
+      "endedAt": 1798395275443,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395271146,
+          "end": 1798395275145,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395275146,
+          "end": 1798395275443,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 10,
+    "file": "uv20.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv20.pdf",
+      "startedAt": 1798395271461,
+      "endedAt": 1798395275587,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395271461,
+          "end": 1798395275297,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395275297,
+          "end": 1798395275587,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 11,
+    "file": "uv22.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv22.pdf",
+      "startedAt": 1798395275444,
+      "endedAt": 1798395281042,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395275444,
+          "end": 1798395280155,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395280155,
+          "end": 1798395281042,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  },
+  {
+    "run": 12,
+    "file": "uv24.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: uv24.pdf",
+      "startedAt": 1798395275587,
+      "endedAt": 1798395279752,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "The scanned claim file, one PDF for each claim",
+          "type": "document",
+          "start": 1798395275587,
+          "end": 1798395279440,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "q",
+          "title": "One question",
+          "type": "ask",
+          "start": 1798395279440,
+          "end": 1798395279752,
+          "status": "error",
+          "prompt": "This is one scanned claim file for the hit and run compensation scheme in India. Is this file complete and correct? If not, what is wrong? Start your answer with YES or NO.",
+          "answer": "",
+          "retries": 0,
+          "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+        }
+      ]
+    }
+  }
+]

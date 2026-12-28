@@ -1,0 +1,76 @@
+﻿check,ending,label on screen,sentence for the letter
+read_ctype,LOOK,"Form I, kind of claim","We could not read this on the copy you sent: Form I, kind of claim. If we need a clearer copy, we will tell you."
+read_app_vic,LOOK,"Form I, person hurt or killed","We could not read this on the copy you sent: Form I, person hurt or killed. If we need a clearer copy, we will tell you."
+read_app_clm,LOOK,"Form I, claimant","We could not read this on the copy you sent: Form I, claimant. If we need a clearer copy, we will tell you."
+read_app_acc,LOOK,"Form I, account number","We could not read this on the copy you sent: Form I, account number. If we need a clearer copy, we will tell you."
+read_app_ifsc,LOOK,"Form I, IFSC","We could not read this on the copy you sent: Form I, IFSC. If we need a clearer copy, we will tell you."
+read_app_date,LOOK,"Form I, accident date","We could not read this on the copy you sent: Form I, accident date. If we need a clearer copy, we will tell you."
+read_und_vic,LOOK,"Form IV, person hurt or killed","We could not read this on the copy you sent: Form IV, person hurt or killed. If we need a clearer copy, we will tell you."
+read_und_clm,LOOK,"Form IV, person who promises","We could not read this on the copy you sent: Form IV, person who promises. If we need a clearer copy, we will tell you."
+read_id_1,LOOK,"ID proof, name on the first card","We could not read this on the copy you sent: ID proof, name on the first card. If we need a clearer copy, we will tell you."
+read_pb_hold,LOOK,"Passbook, account holder","We could not read this on the copy you sent: Passbook, account holder. If we need a clearer copy, we will tell you."
+read_pb_acc,LOOK,"Passbook, account number","We could not read this on the copy you sent: Passbook, account number. If we need a clearer copy, we will tell you."
+read_pb_ifsc,LOOK,"Passbook, IFSC","We could not read this on the copy you sent: Passbook, IFSC. If we need a clearer copy, we will tell you."
+read_fir_vic,LOOK,"Police report, person hurt or killed","We could not read this on the copy you sent: Police report, person hurt or killed. If we need a clearer copy, we will tell you."
+read_fir_date,LOOK,"Police report, accident date","We could not read this on the copy you sent: Police report, accident date. If we need a clearer copy, we will tell you."
+read_pm_vic,LOOK,"Post mortem, name","We could not read this on the copy you sent: Post mortem, name. If we need a clearer copy, we will tell you."
+read_pm_words,LOOK,"Post mortem, words for the cause of death","We could not read this on the copy you sent: Post mortem, words for the cause of death. If we need a clearer copy, we will tell you."
+read_pm_cause,LOOK,"Post mortem, kind of cause","We could not read this on the copy you sent: Post mortem, kind of cause. If we need a clearer copy, we will tell you."
+read_inj_vic,LOOK,"Injury report, name","We could not read this on the copy you sent: Injury report, name. If we need a clearer copy, we will tell you."
+read_inj_words,LOOK,"Injury report, words for the hurt","We could not read this on the copy you sent: Injury report, words for the hurt. If we need a clearer copy, we will tell you."
+read_inj_grade,LOOK,"Injury report, grade of hurt","We could not read this on the copy you sent: Injury report, grade of hurt. If we need a clearer copy, we will tell you."
+read_dc_vic,LOOK,"Death certificate, name","We could not read this on the copy you sent: Death certificate, name. If we need a clearer copy, we will tell you."
+read_dc_date,LOOK,"Death certificate, date of death","We could not read this on the copy you sent: Death certificate, date of death. If we need a clearer copy, we will tell you."
+all_pages,LOOK,The number of pages read,We are still going through your papers. You do not need to send anything now.
+pages_known,LOOK,The kind of each page,We are looking at one of your pages by hand. You do not need to send anything now.
+pages_clear,LOOK,The print on every page,"One page of your file is hard to read. If we cannot read the original, we will ask you for a clear copy."
+no_message,LOOK,The number of notes that tell the checker what to decide,We are checking a note on one of your papers. You do not need to send anything now.
+pages_names,LOOK,The name on every page of the same kind of paper,Two of your papers of the same kind carry different names. We are checking them. You do not need to send anything now.
+pages_bank,LOOK,The bank details on every page of the same kind of paper,Two of your papers give different bank details. We are checking them. You do not need to send anything now.
+pages_dates,LOOK,The dates on every page of the same kind of paper,Two of your papers of the same kind give different dates. We are checking them. You do not need to send anything now.
+next_page,LOOK,The next page of every paper that says it goes on,"One of your papers goes on to another page, and we are looking for that page. You do not need to send anything now."
+has_app,SEND BACK,Form I (the claim form),"Form I, the claim form, is not in the file. Please fill in the current Form I, sign it and send it."
+has_und,SEND BACK,Form IV (the promise to refund),"Form IV, the promise to refund, is not in the file. Please sign Form IV and send it."
+has_id,SEND BACK,ID proof,"There is no ID proof in the file. Please send a copy of the ID of the person hurt or killed, and of the person who claims."
+has_pb,SEND BACK,Passbook or bank statement,"There is no passbook page or bank statement in the file. Please send the first page of your passbook, showing your name, the account number and the IFSC."
+has_fir,SEND BACK,Police report (FIR),"The police report (FIR) is not in the file. Please send a copy, with all its pages."
+has_pm,SEND BACK,"Post mortem report, for a death claim,",The post mortem report is not in the file. Please send a copy.
+has_dc,SEND BACK,"Death certificate, for a death claim,",The death certificate is not in the file. Please send a copy.
+has_inj,SEND BACK,"Injury report, for a hurt claim,",The hospital's injury report is not in the file. Please send a copy.
+type_fits,LOOK,The kind of claim marked on Form I,We are checking which kind of claim fits your papers. You do not need to send anything now.
+signed_app,SEND BACK,The signature space on Form I,Form I is not signed. Please sign it in the space at the end and send it back.
+signed_und,SEND BACK,The signature space on Form IV,Form IV is not signed. Please sign it in the space at the end and send it back.
+acc_same,SEND BACK,The account number on Form I and on the passbook,"The account number on Form I does not match your passbook. Please check every digit and send a corrected Form I, or the right passbook page."
+ifsc_shape,SEND BACK,The IFSC on Form I,"The IFSC on Form I is not right. It must have 11 characters: four letters, a zero, then six more. Please copy it from your passbook and correct Form I."
+ifsc_same,SEND BACK,The IFSC on Form I and on the passbook,"The IFSC on Form I does not match your passbook. Please correct Form I, or send the right passbook page."
+one_holder,LOOK,The number of names on the account,Your bank account seems to have more than one holder. We are checking if it can be used. You do not need to send anything now.
+date_far,SEND BACK,The accident date on Form I and in the police report,"The accident date on Form I does not match the police report. Please correct Form I. If the police report is wrong, ask the police station to correct it."
+date_near,LOOK,The accident date on Form I and in the police report,The accident date differs by one day on two of your papers. We are checking it. You do not need to send anything now.
+in_scheme,LOOK,The accident date,We are checking the date of your accident. This scheme covers accidents from 1 April 2022. The officer will tell you which rules apply. You do not need to send anything now.
+death_same,LOOK,The date of death on the post mortem and on the certificate,The date of death differs on two of your papers. We are checking it. You do not need to send anything now.
+same_station,LOOK,The police station on Form I and in the police report,Form I and the police report name different police stations. We are checking which office your claim belongs to. You do not need to send anything now.
+same_age,LOOK,The age on the medical paper and the date of birth on Form I,The age on the medical paper does not fit the date of birth on Form I. We are checking it. You do not need to send anything now.
+death_after,SEND BACK,The date of death,The death certificate gives a date before the accident. Please check the dates and send the corrected paper.
+death_soon,LOOK,The time from accident to death,The death came a long time after the accident. The officer is reading the medical papers. You do not need to send anything now.
+veh_unknown,LOOK,"The vehicle, in the police report,",We are reading what the police report says about the vehicle. You do not need to send anything now.
+veh_found,LOOK,The vehicle that hit the person,"The papers seem to name the vehicle that hit the person. This scheme is for unknown vehicles, so the officer will tell you what to do next. You do not need to send anything now."
+cause,LOOK,"The cause of death, in the post mortem,",We are checking what the post mortem says about the cause of death. You do not need to send anything now.
+grievous,LOOK,"The hurt, in the injury report,",The scheme pays for grievous hurt. We are checking what the injury report says. You do not need to send anything now.
+same_fir,LOOK,The person hurt or killed is the same person on Form I and the police report,The name of the person hurt or killed is not written the same way on Form I and the police report. We are checking it. You do not need to send anything now.
+not_other_fir,SEND BACK,The police report does not name somebody else,The police report is for another person. Please send the police report of the person hurt or killed in this accident.
+same_pm,LOOK,The person hurt or killed is the same person on Form I and the post mortem report,The name of the person hurt or killed is not written the same way on Form I and the post mortem report. We are checking it. You do not need to send anything now.
+not_other_pm,SEND BACK,The post mortem report does not name somebody else,The post mortem report is for another person. Please send the post mortem report of the person hurt or killed in this accident.
+same_inj,LOOK,The person hurt or killed is the same person on Form I and the injury report,The name of the person hurt or killed is not written the same way on Form I and the injury report. We are checking it. You do not need to send anything now.
+not_other_inj,SEND BACK,The injury report does not name somebody else,The injury report is for another person. Please send the injury report of the person hurt or killed in this accident.
+same_dc,LOOK,The person hurt or killed is the same person on Form I and the death certificate,The name of the person hurt or killed is not written the same way on Form I and the death certificate. We are checking it. You do not need to send anything now.
+not_other_dc,SEND BACK,The death certificate does not name somebody else,The death certificate is for another person. Please send the death certificate of the person hurt or killed in this accident.
+same_und_vic,LOOK,The person hurt or killed is the same person on Form I and Form IV (victim),The name of the person hurt or killed is not written the same way on Form I and Form IV. We are checking it. You do not need to send anything now.
+not_other_und_vic,SEND BACK,Form IV (victim) does not name somebody else,"Form IV names another person as the one hurt or killed. Please correct Form IV, sign it and send it."
+same_und_clm,LOOK,The claimant is the same person on Form I and Form IV (promise),The name of the claimant is not written the same way on Form I and Form IV. We are checking it. You do not need to send anything now.
+not_other_und_clm,SEND BACK,Form IV (promise) does not name somebody else,Form IV is signed by another person. The person who claims on Form I must fill in and sign Form IV.
+same_holder,LOOK,The claimant is the same person on Form I and the passbook,The name of the claimant is not written the same way on Form I and the passbook. We are checking it. You do not need to send anything now.
+not_other_holder,SEND BACK,The passbook does not name somebody else,"The passbook is in another person's name. Please send the first page of a passbook in the claimant's own name, and correct the bank details on Form I."
+read_parents,LOOK,"The name of the parent, husband or wife","We could not read the name of a parent, husband or wife on one of your papers. You do not need to send anything now."
+id_vic,LOOK,An ID card names the person hurt or killed,We are checking the ID card of the person hurt or killed. You do not need to send anything now.
+id_clm,LOOK,An ID card names the claimant,We are checking the ID card of the claimant. You do not need to send anything now.
+id_two,SEND BACK,The number of ID cards in the file,"There is only one ID in the file. Please send a copy of the ID of the person hurt or killed, and of the person who claims."

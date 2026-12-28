@@ -1,0 +1,92 @@
+@font-face { font-family: Mukta; src: url(fonts/mukta-400.woff2) format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: Mukta; src: url(fonts/mukta-700.woff2) format("woff2"); font-weight: 700; font-display: swap }
+@font-face { font-family: Typed; src: url(fonts/courier-prime.woff2) format("woff2"); font-display: swap }
+:root {
+  --desk: #26332f; --desk2: #33433e; --cover: #e9dcc0; --cover2: #dccda9; --card: #fbf8f1; --ink: #1c2226; --soft: #54595a; --line: #c9ba95; --tape: #b3301f;
+  --ready: #17603a; --back: #a03a1a; --look: #6b4f00; --blue: #1d4f91; --onDesk: #e8ece9;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--desk); color: var(--onDesk); font: 400 17px/1.5 Mukta, "Segoe UI", sans-serif }
+a { color: inherit; text-underline-offset: 3px }
+h1, h2, h3, p, ul, ol, figure { margin: 0 }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid #ffcf5c; outline-offset: 2px }
+header, main, footer { max-width: 1320px; margin: 0 auto; padding-left: 24px; padding-right: 24px }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px }
+.name { text-decoration: none; font-size: 19px } .name span { color: #a9b8b2; font-size: 15px; margin-left: 6px }
+nav { display: flex; gap: 20px; font-size: 16px }
+.intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 44px; align-items: end; padding: 34px 0 26px }
+.intro h1 { font-size: clamp(38px, 5vw, 62px); letter-spacing: -.02em }
+.intro p { max-width: 74ch; color: #cbd5d0 }
+
+.desk { display: grid; grid-template: "file cover" "read cover" 1fr / minmax(0, 1fr) 430px; gap: 0 28px; align-items: start }
+.file { grid-area: file } #cover { grid-area: cover } #readings { grid-area: read }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px }
+.tabs button { border: 0; border-radius: 6px 6px 0 0; background: var(--desk2); color: #cfd8d4; padding: 6px 13px 5px; font-size: 15.5px }
+.tabs button[aria-selected=true] { background: #fff; color: var(--ink); font-weight: 700 }
+.tabs button i { font-style: normal; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tape); margin-left: 7px; vertical-align: 1px }
+.sheet { background: #fff; box-shadow: 0 10px 34px #0007; line-height: 0 }
+.paper { position: relative } #zoom { display: none }
+.sheet img { width: 100%; height: auto; display: block }
+.mark { position: absolute; border: 2px solid transparent; border-radius: 3px; padding: 0; background: none }
+.mark.right { border-color: #1d4f9166 } .mark.bad { border-color: var(--tape); background: #b3301f1c }
+.mark.see { border: 3px solid var(--tape); box-shadow: 0 0 0 4px #b3301f2e }
+.turn { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 }
+.turn button, .plain { background: none; border: 1.5px solid #72857d; border-radius: 6px; padding: 6px 14px }
+.turn button:hover { background: var(--desk2) } .turn button:disabled { opacity: .35; cursor: default }
+.turn label { display: flex; gap: 8px; align-items: center; font-size: 16px } .turn input { width: 18px; height: 18px; accent-color: #7fb2ff }
+#readings table { width: 100%; border-collapse: collapse; background: var(--card); color: var(--ink); font-size: 16px }
+#readings th, #readings td { text-align: left; padding: 6px 12px; border-top: 1px solid #e3dac3; vertical-align: top; overflow-wrap: anywhere }
+#readings th { font-weight: 700; border: 0 } #readings td:nth-child(n+2) { font-family: Typed, monospace; font-size: 15.5px }
+#readings tr.bad td { background: #f8e4dd } #readings tr.bad td:last-child { color: #8c2413; font-weight: 700 } #readings em { font-family: Mukta, sans-serif; color: var(--soft); font-style: normal }
+
+.cover { position: sticky; top: 16px; background: var(--cover); color: var(--ink); border-radius: 4px 10px 10px 4px; padding: 22px 24px 24px 38px; box-shadow: 0 10px 34px #0006; }
+.cover.open { position: relative; top: 0 }
+.cover::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 9px; background: linear-gradient(90deg, #8f2416, var(--tape) 30%, #c8452f 65%, #96281a) } /* the red tape of an Indian office file */
+.cover .no { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: #4c4736 }
+.cover .no b { font: 400 25px/1 Typed, monospace; color: var(--ink) }
+.cover h2 { font-size: 25px; margin: 12px 0 6px } .cover p + p { margin-top: 8px }
+.stamps { display: grid; gap: 10px; margin: 16px 0 14px }
+.stamps button { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: center; text-align: left; background: #f4ebd6; border: 1.5px solid var(--line); border-radius: 8px; padding: 11px 13px; font-size: 15.5px; line-height: 1.3 }
+.stamps button:hover { background: #fffaf0; border-color: #8f8158 }
+.stamp { display: inline-block; justify-self: start; font-weight: 700; letter-spacing: .06em; font-size: 16px; line-height: 1; padding: 8px 9px 6px; border: 2.5px solid currentColor; border-radius: 5px; white-space: nowrap; filter: url(#ink); transform: rotate(-2deg) }
+.READY { color: var(--ready) } .SEND { color: var(--back) } .LOOK { color: var(--look) }
+.link { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; font-size: 16px }
+.said { display: grid; grid-template-columns: 1fr auto; gap: 9px 12px; align-items: center; margin: 14px 0 16px; padding: 12px 0; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line) }
+.said .stamp { justify-self: end; font-size: 15px } .said .new { animation: press .22s ease-out }
+@keyframes press { from { transform: rotate(-2deg) scale(1.7); opacity: 0 } }
+.why { font-weight: 700 }
+.see { margin: 14px 0 0 } .see figcaption { font-size: 15px; color: #4c4736; margin-bottom: 3px; line-height: 1.35 }
+.cut { position: relative; line-height: 0; border: 1px solid #b9aa83; background: #fff; overflow: hidden } .cut img { width: 100%; height: auto; display: block }
+.cut span { position: absolute; border: 2.5px solid var(--tape); border-radius: 3px }
+.see code { font: 400 15.5px Typed, monospace; background: #fffaf0; padding: 1px 5px 0; border-radius: 3px; overflow-wrap: anywhere }
+.cover h3 { font-size: 17px; margin: 18px 0 4px } .cover ul { padding-left: 18px; font-size: 16px; line-height: 1.4 } .cover li { margin: 3px 0 }
+.letter { background: #fffaf0; border-left: 3px solid var(--back); padding: 9px 12px; font-size: 16px; line-height: 1.4 }
+.next { display: block; width: 100%; margin-top: 18px; background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 12px; font-weight: 700; font-size: 18px } .next:hover { background: #000 }
+.tally { font-size: 15.5px; color: #4c4736; margin-top: 10px }
+
+.all, .how, .run { padding: 54px 0 0 } .all h2, .how h2, .run h2 { font-size: 32px; margin-bottom: 14px }
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px }
+.files button { border: 0; border-radius: 3px 7px 7px 3px; background: var(--cover); color: var(--ink); padding: 9px 8px 7px 16px; text-align: left; position: relative; font: 400 18px/1.1 Typed, monospace; min-height: 58px }
+.files button::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 4px; background: var(--tape) }
+.files small { display: block; font: 700 12.5px/1.25 Mukta, sans-serif; letter-spacing: .03em; margin-top: 5px } .files button[aria-current=true] { outline: 3px solid #fff; outline-offset: 2px }
+.files .off { background: #f0cdbd } .key { font-size: 16px; color: #cbd5d0; margin-top: 12px }
+.sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.sums div { background: var(--card); color: var(--ink); border-radius: 8px; padding: 18px 20px } .sums b { display: block; font-size: 40px; line-height: 1.05; letter-spacing: -.02em } .sums .good { color: var(--blue) } .sums .bad { color: var(--back) }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin-top: 26px } .cols h3 { font-size: 21px; margin-bottom: 6px } .cols ul, .run ol { padding-left: 20px } .cols li, .run li { margin: 6px 0; max-width: 62ch }
+.run p { margin-top: 12px; color: #cbd5d0 } .run code { font: 400 16px Typed, monospace; white-space: nowrap }
+footer { padding-top: 46px; padding-bottom: 40px; color: #b3c0bb; font-size: 16px } footer p { max-width: 90ch } footer p + p { margin-top: 6px }
+
+@media (max-width: 980px) {
+  header, main, footer { padding-left: 14px; padding-right: 14px } .name span { display: none } nav { gap: 14px; font-size: 15.5px }
+  .intro { grid-template-columns: 1fr; padding: 22px 0 18px } .desk { grid-template: "file" "cover" "read" / minmax(0, 1fr); gap: 16px }
+  .cover { position: relative; top: 0; padding: 18px 16px 20px 32px } .cover::before { left: 11px }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .tabs button { white-space: nowrap; padding: 9px 13px 8px }
+  .sheet.big { height: 72vh; overflow: auto } .sheet.big .paper { width: 1000px } #zoom { display: block }
+  .turn { flex-wrap: wrap } .turn label { order: 3; width: 100%; justify-content: center }
+  .sums, .cols { grid-template-columns: 1fr } .stamps button { grid-template-columns: 116px 1fr } #readings th, #readings td { padding: 6px 8px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .said .new { animation: none } }
