@@ -40,7 +40,7 @@ Version 2 asks Patram the same 25 questions about each page as version 1. Only t
 ## Repeat the test
 1. Run the 15 files in `second-set/files/` with version 2, at most 8 at a time. That is 96 pages, 480 credits.
 2. Put the JSON downloads in `second-set/downloads/` and run `python second-set/score_second.py`.
-3. For the first test: the 24 files in `cases/files/` with version 1, 155 pages, 775 credits. Downloads go to `results/downloads/`. Run `python score.py`.
+3. For the first test: the 24 files in `cases/files/` with version 1, 155 pages, 775 credits. Put your downloads in a new folder, for example `mine`, and run `python score.py mine`. Our own are in `results/downloads/`. Leave yours out of there: the first run of a file counts, so yours would not be looked at.
 4. For the comparison with one plain question: `workflow/baseline.json`. Patram takes at most four pages in a question, so use the files in `cases/sheets/` or `second-set/sheets/`, which have two pages on every sheet. If those folders are not in your copy, `python cases/make/sheets.py` and `python cases/make/sheets.py second-set` make them from the claim files (needs Pillow). 5 credits a file.
 
 The scorers need Python 3.8 or later and nothing else. They print the results table and write it to `results/`: faulty files stopped, correct files wrongly stopped, files that slipped through as READY, right ending, right reason, and every value read against what is printed on the page. If a file was run twice, the first run counts. For the comparison somebody marks, in `results/baseline-marks.csv`, whether the answer named the real fault. In our first test the AI agent marked the seven answers, and Jai Wadhwa read and confirmed them on 28 December 2026.
