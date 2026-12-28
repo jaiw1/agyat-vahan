@@ -61,6 +61,7 @@ nav { display: flex; gap: 20px; font-size: 16px }
 .why { font-weight: 700 }
 .see { margin: 14px 0 0 } .see figcaption { font-size: 15px; color: #4c4736; margin-bottom: 3px; line-height: 1.35 }
 .cut { position: relative; line-height: 0; border: 1px solid #b9aa83; background: #fff; overflow: hidden } .cut img { width: 100%; height: auto; display: block }
+.cut > div { position: relative } .cut.wide { overflow-x: auto } .cut.wide > div { width: 230% }
 .cut span { position: absolute; border: 2.5px solid var(--tape); border-radius: 3px }
 .see code { font: 400 15.5px Typed, monospace; background: #fffaf0; padding: 1px 5px 0; border-radius: 3px; overflow-wrap: anywhere }
 .cover h3 { font-size: 17px; margin: 18px 0 4px } .cover ul { padding-left: 18px; font-size: 16px; line-height: 1.4 } .cover li { margin: 3px 0 }

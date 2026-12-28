@@ -2,7 +2,7 @@
 
 A workflow for the [BharatGen Playground](https://playground.bharatgen.com/vision), made for Patram Innovision, Track 1. "Agyat Vahan" is Hindi for "unknown vehicle".
 
-When a vehicle hits someone and cannot be identified, a central fund pays Rs 2,00,000 for a death or Rs 50,000 for grievous hurt. The claim is a file of about six or seven pages. A clerk in the Claims Enquiry Officer's office checks it by hand. This workflow reads the scan with Patram, compares the papers with fixed checks, and ends in one of three ways:
+When a vehicle hits someone and cannot be identified, a central fund pays Rs 2,00,000 for a death or Rs 50,000 for grievous hurt. The claim is a file of about six or seven pages. A clerk in the Claims Enquiry Officer's office checks it by hand. This workflow reads the scan with Patram 1.5, compares the papers with fixed checks, and ends in one of three ways:
 
 | Ending | Meaning | What the Playground shows |
 |---|---|---|
@@ -28,7 +28,7 @@ When a vehicle hits someone and cannot be identified, a central fund pays Rs 2,0
 | ... and nothing false raised | 8 of 24 | - | 9 of 15 | - |
 | Printed values read right | 911 of 993 (91.7%) | - | 567 of 615 (92.2%) | - |
 
-"One question" is the comparison: Patram gets the whole file and is asked if it is in order. It said no to every file, also to the correct ones. "The planned fault named" means that it was among the points raised, or in the answer to the one question. Every file and every misread value: [first test](results/RESULTS.md), [second test](second-set/results/RESULTS.md). The two-page write-up: [WRITEUP.pdf](WRITEUP.pdf). The film (under 3 minutes) is linked in our entry on HackerEarth.
+"One question" is the comparison: Patram gets the whole file and is asked if it is in order. It said no to every file, also to the correct ones. "The planned fault named" means that it was among the points raised, or in the answer to the one question. (Named with nothing false beside it, and with the right ending: 6 of 15 and 6 of 8.) Every file and every misread value: [first test](results/RESULTS.md), [second test](second-set/results/RESULTS.md). The two-page write-up: [WRITEUP.pdf](WRITEUP.pdf). The film (under 3 minutes) is linked in our entry on HackerEarth.
 
 ## Try it
 1. Sign in to the Playground and open the [workflow builder](https://playground.bharatgen.com/vision/studio/build).
@@ -54,13 +54,13 @@ Version 2 asks Patram the same 25 questions about each page as version 1. Only t
 **The second freeze can be checked by anybody:** version 2, the 15 files and their answers have been public in this repository since 28 December, 17:41 (commit `39de9a0`), nine minutes before Patram read the first of them. The first freeze stands only in our own notes.
 
 ## Repeat the test
-We ran all 39 files a second time, the first 24 of them a day after the first run. The 39 endings, the raised checks and all 1,941 scored values came out the same. So you should get our table.
+We ran all 39 files a second time, the first 24 of them on the day after the first run. The 39 endings, the raised checks and all 1,941 scored values came out the same. So you should get our table.
 
 1. **Second test.** Run the 15 files in `second-set/files/` with version 2, at most 8 at a time. That is 96 pages, 480 credits, about a minute for each batch. Put your JSON downloads in a new folder, for example `mine-2`, and run `python second-set/score_second.py mine-2`.
 2. **First test.** The 24 files in `cases/files/` with version 1, 155 pages, 775 credits. Put your downloads in another new folder, for example `mine-1`, and run `python score.py mine-1`.
 3. **The comparison with one plain question.** `workflow/baseline.json`, 5 credits a file. Patram takes at most four pages in a question, so use the files in `cases/sheets/` and `second-set/sheets/`, which have two pages on every sheet. (`python cases/make/sheets.py` made them. Sheets made again look the same, but have another SHA-256.)
 4. When all files of a test are in, its scorer writes your tables over ours, in `results/` or `second-set/results/`. `git checkout results second-set/results` brings ours back. Our own downloads are in `results/downloads/` and `second-set/downloads/`. Leave yours out of there: the first run of a file counts, so yours would only be counted as a repeat.
-5. If a scorer warns that a file is not the same as in `FROZEN.txt`, Git has changed the line ends in your copy. Clone again with `git clone -c core.autocrlf=false https://github.com/jaiw1/agyat-vahan`, or use Download ZIP.
+5. If a scorer warns about `FROZEN.txt`, PDFs are missing (the small zip in our entry leaves some out), or Git has changed the line ends in your copy. Then clone again with `git clone -c core.autocrlf=false https://github.com/jaiw1/agyat-vahan`, or use Download ZIP.
 
 The scorers need Python 3.8 or later and nothing else. They print the results table and write it to `results/`: faulty files stopped, correct files wrongly stopped, files that slipped through as READY, right ending, right reason, and every value read against what is printed on the page. If a file was run twice, the first run counts. Some of our figures are not in the scorers' tables: in how many faulty files the planned fault was among the points raised (a row we added after the first run), the repeats, and both tests together. `python bench/extra_counts.py` counts them.
 
@@ -108,8 +108,9 @@ We typed in right readings and then made-up reading mistakes and other faults, a
 - A name in another spelling passes only if the difference is one of a few known kinds and the father, mother, husband or wife is the same. All others go to a person.
 - When two pages of the same kind do not agree, a person must look. It does not say which page is right.
 - The scheme does not list the comparisons a clerk should make. Most of ours are good sense, not law. `docs/RULES.md` says which is which. No office has looked at them.
-- We ask if the form is handwritten. In the trials and the first test Patram said yes to 24 of 25 forms, also to 6 of the 7 typed ones. So a bank code that differs nearly always goes to a person and not back to the family.
-- An account number that Patram misreads looks like a wrong one. In the second test this would have sent one correct file back to the family.
+- We ask if the form is handwritten. In the first test Patram said yes to 24 of 25 forms, also to 6 of the 7 typed ones. So a bank code that differs nearly always goes to a person and not back to the family.
+- Short forms of a name still stop a correct file: "K. Murugesan" in SS05, and "Nirmal Ch. Das" in SS07, which the misread digit would have stopped anyway.
+- The check for a joint account looks only for "&", "/" or a comma. In SS15 Patram wrote "and", and only the check of the names stopped the file.
 - Most real claims are for deaths. 25 of our 39 are for injuries, because those files are shorter and cost fewer credits.
 
 ## Test papers

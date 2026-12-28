@@ -54,9 +54,10 @@ function showCover() {
   const you = mine.get(f.id), mark = (label, word) => [el("span", "", label), stamp(word, fresh ? "new" : "")];
   const said = el("div", "said", ...(you ? mark("You", you) : []), ...mark("The workflow", f.got), ...mark("The right answer", f.want));
   const see = f.see.map((s) => {
-    const cut = el("div", "cut"), img = el("img"), mark = el("span"), [l, t, r, b] = s.box, x = 100 / s.w, y = 100 / s.h;
+    const wide = s.w > 900, cut = el("div", wide ? "cut wide" : "cut"), view = el("div"), img = el("img"), mark = el("span"), [l, t, r, b] = s.box, x = 100 / s.w, y = 100 / s.h;
     img.src = `pages/${s.img}`; img.alt = `Close-up of ${s.paper}, page ${s.p}`; img.width = s.w; img.height = s.h;
-    Object.assign(mark.style, { left: (l - 6) * x + "%", top: (t - 4) * y + "%", width: (r - l + 12) * x + "%", height: (b - t + 8) * y + "%" }); cut.append(img, mark);
+    Object.assign(mark.style, { left: (l - 6) * x + "%", top: (t - 4) * y + "%", width: (r - l + 12) * x + "%", height: (b - t + 8) * y + "%" }); view.append(img, mark); cut.append(view);
+    if (wide && s.paper === "Form I") cut.dataset.from = "right";   // the name stands at the right end of the line
     const words = [s.paper + ", page " + s.p];
     for (const [name, printed, read] of s.mis ?? []) {
       words.push(el("br"), `${name}: Patram read `, read === null ? "nothing" : el("code", "", read));
@@ -71,6 +72,7 @@ function showCover() {
     ...(f.checks.length ? [el("h3", "", f.checks.length === 1 ? "The check that stopped it" : `The ${f.checks.length} checks that stopped it`), el("ul", "", ...f.checks.map((c) => el("li", "", c[0])))] : [el("h3", "", "All 85 checks passed")]),
     ...(letters.length ? [el("h3", "", "What the clerk can write to the claimant"), ...letters.map((l) => el("p", "letter", l))] : []),
     next, seen.length > 1 ? el("p", "tally", `So far you chose the right stamp for ${ok} of ${seen.length} files, the workflow for ${its} of the same ${seen.length}.`) : null);
+  for (const c of box.querySelectorAll("[data-from]")) c.scrollLeft = c.scrollWidth;
 }
 
 function decide(word) {
