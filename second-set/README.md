@@ -42,6 +42,8 @@ The handwriting is made with computer fonts. It is not the hand of a real person
 - `cases.json`, `cases.csv`: the facts of each file, and its right ending
 - `truth.json`: what is written on every page
 - `make/`: the programs that drew and checked the pages
+- `sheets/`: the same 15 files with two pages on every sheet, for the one plain question
+- `downloads/`, `results/`: what the Playground gave on 28 December 2026, after everything here was frozen, and how it was scored
 
 ## How it was made
 

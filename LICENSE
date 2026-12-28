@@ -3,7 +3,7 @@ Copyright (c) 2026 Jai Wadhwa
 
 
 1. The programs and the workflow files
-(everything except the test papers named under 2)
+(everything except the test papers named under 2 and the fonts named under 3)
 
 MIT License
 
@@ -27,10 +27,18 @@ SOFTWARE.
 
 
 2. The test papers and their answers
-(cases/files, cases/sheets, second-set/files, second-set/sheets, and the
-answer files beside them)
+(cases/files, cases/trial, cases/sheets, second-set/files, second-set/sheets,
+results/extra-page, and the answer files beside them)
 
 They are made up. To the extent possible under law, Jai Wadhwa has waived all
 copyright and related rights to them (CC0 1.0 Universal,
 https://creativecommons.org/publicdomain/zero/1.0/). Use them to test anything
 you like. Please do not pass a made-up paper off as a real one.
+
+
+3. The fonts
+(cases/make/fonts and demo/fonts)
+
+They belong to their makers and keep their own licences: SIL Open Font
+Licence 1.1 and Apache Licence 2.0. See cases/make/fonts/LICENCES.txt and
+demo/fonts/OFL.txt.

@@ -21,7 +21,7 @@
 <main id="top">
   <section class="intro">
     <h1>Be the clerk.</h1>
-    <p>A vehicle hits someone and drives away. Nobody knows whose it was, so a public fund pays the family. First, a clerk checks their papers. Here are 24 made-up files, some with one fault. Read one, decide, and compare with what the AI model Patram and our fixed checks said about the same pages.</p>
+    <p>A vehicle hits someone and drives away. Nobody knows whose it was, so a public fund pays the injured person, or the family after a death. First, a clerk checks the papers. Here are 24 made-up files, most of them with one fault. Read one, stamp it READY, SEND BACK or LOOK, and compare with what the AI model Patram and our fixed checks said about the same pages.</p>
   </section>
 
   <div class="desk">
@@ -49,21 +49,25 @@
 
   <section class="how" id="how">
     <h2>How it did</h2>
+    <h3 class="test">First test: the 24 files above, version 1</h3>
     <div class="sums" id="sums"></div>
+    <h3 class="test">Second test: 15 fresh files, version 2 with better checks</h3>
+    <div class="sums" id="sums2"></div>
     <div class="cols">
       <div>
         <h3>What this shows</h3>
         <ul>
-          <li>The answers were written and frozen before Patram saw a single file.</li>
-          <li>All the files that were stopped wrongly went to a person. None was sent back to the family.</li>
-          <li>Three of the seven come from one letter: Patram read the handwritten Z at the start of a bank code as a 2. The other four: a digit too many, a stamp over the print, half a name, and two names the other way round.</li>
-          <li>One plain question to Patram, “is this file in order?”, said no to all 12 files it was asked about, also to the 5 correct ones.</li>
+          <li>The answers were written and frozen before Patram saw a single file. Version 2, its 15 files and their answers were public in <a href="https://github.com/jaiw1/agyat-vahan">our code</a> before the second test.</li>
+          <li>It repeats. We ran all 39 files twice, and every ending and every value came out the same.</li>
+          <li>One plain question to Patram, “is this file in order?”, got a no for all 27 files we asked about, also for the 12 correct ones.</li>
+          <li>Three of the seven correct files above were stopped over the handwritten bank code: Patram read the Z at its start as a 2, and twice also the S as a 5. Version 2 lets them pass, because the printed passbook settles it.</li>
+          <li>Of 1,608 values printed on the pages, Patram read 1,478 right: every date and 75 of 76 account numbers, but only 64 of 76 bank codes.</li>
         </ul>
       </div>
       <div>
         <h3>What it does not show</h3>
         <ul>
-          <li>These are the results of version 1. Version 2 has better checks and 15 fresh test files, but it has not run on Patram yet: our free credits were used up.</li>
+          <li>That an office could use it now. In the second test Patram lost one digit of an account number, and a correct file would have gone back to the family.</li>
           <li>All papers are made up. The real ones will be worse: creased, copied twice, in more languages.</li>
           <li>The files were made and marked by the same small team, one person and an AI agent. No claims office has looked at them.</li>
           <li>It compares papers with each other. It cannot ask a bank, a hospital or the police.</li>
@@ -76,8 +80,8 @@
     <h2>Run it yourself</h2>
     <ol>
       <li>Take the workflow file and some of the test PDFs from <a href="https://github.com/jaiw1/agyat-vahan">our code</a>.</li>
-      <li>Sign in to the <a href="https://playground.bharatgen.com/vision/studio/build">BharatGen Playground</a>, press Import and choose <code>agyat-vahan-2.json</code>.</li>
-      <li>Add the PDFs. One PDF is one claim. It costs 5 credits a page.</li>
+      <li>Sign in to the <a href="https://playground.bharatgen.com/vision/studio/build">BharatGen Playground</a>, press Import and choose <code>agyat-vahan-2.json</code>, the newest version. The results of the 24 files above came from version 1, <code>agyat-vahan.json</code>.</li>
+      <li>Add the PDFs, at most 8 at a time. One PDF is one claim. It costs 5 credits a page: 480 for the 15 fresh files, 775 for the 24 above.</li>
     </ol>
     <p>This page shows saved results. It asks no AI model, needs no sign-in and keeps nothing.</p>
   </section>

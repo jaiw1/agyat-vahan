@@ -1,0 +1,25 @@
+﻿case,kind,expected ending,ending,ending right,expected reason,reason right,checks raised
+UV01,clean,READY,READY,True,Nothing to fix.,True,
+UV02,problem,SEND BACK,SEND BACK,True,The account number on Form I ends 4458. The passbook says 4468. Ask the claimant to correct Form I or give the right passbook.,True,acc_same
+UV03,clean,READY,READY,True,"Plainly the same person: one spelling change, and the husband is the same.",True,
+UV04,problem,SEND BACK,SEND BACK,True,"Form IV, the promise to refund, is not in the file. Ask the claimant to sign and send it.",True,has_und
+UV05,problem,LOOK,LOOK,True,"The police report gives the vehicle's number, ZZ 09 T 4417. The vehicle is known, so this may not be a hit and run claim. The officer must decide.",True,veh_found veh_unknown
+UV06,clean,READY,LOOK,False,Nothing to fix.,False,ifsc_same ifsc_shape
+UV07,problem,LOOK,LOOK,True,"The injury report says simple: bruises and a graze, sent home the same day. The scheme covers only death or grievous hurt. The officer must decide.",True,grievous
+UV08,clean,READY,READY,True,The number on the police report is the victim's own motorcycle. The other vehicle is unknown.,True,
+UV09,problem,SEND BACK,LOOK,False,The IFSC on Form I has 10 characters. It must have 11. One zero is missing. Ask the claimant to correct it from the passbook.,False,ifsc_same ifsc_shape
+UV10,problem,LOOK,LOOK,True,"The post mortem gives liver disease as the cause, not the accident. The claim is made as a death claim. The officer must decide which payment applies, if any.",True,cause death_soon
+UV11,clean,READY,READY,True,The fold and the stamp do not hide anything that matters.,True,
+UV12,problem,SEND BACK,SEND BACK,True,The passbook is in the name of Mangesh Pandit Wagh. The claimant is Savitri Kailas Wagh. Ask for a passbook in the claimant's own name.,True,not_other_holder same_holder
+UV13,problem,LOOK,LOOK,True,"The account number on the passbook is too blurred to compare. A person must look at the original, and ask for a clean copy if they cannot read it either.",False,has_pb pages_clear
+UV14,clean,READY,READY,True,Page 2 only carries on the police report. H. M. Solanki is Harish Mahadev Solanki: same father.,True,
+UV15,problem,LOOK,LOOK,True,Page 2 of the police report says the truck was found on 19/08/2026: ZZ 21 G 7750. The vehicle is known. The officer must decide.,True,veh_found
+UV16,problem,LOOK,LOOK,True,The accident was on 19/03/2022. The scheme covers accidents from 01/04/2022. The older scheme had other rules. The officer must decide.,True,in_scheme
+UV17,clean,READY,READY,True,A bilingual form over two pages is still a good form.,True,
+UV18,problem,SEND BACK,SEND BACK,True,"Form I says the accident was on 13/09/2026. The police report says 03/09/2026. Ask the claimant to correct Form I, or the police station to correct its report.",True,date_far
+UV19,clean,READY,LOOK,False,"Word order, a title and a left-out middle name do not make another person.",False,same_pm
+UV20,problem,SEND BACK,LOOK,False,The signature space on Form I is blank. Ask the claimant to sign it.,False,signed_app
+UV21,problem,LOOK,LOOK,True,"The injury report names Savita Anil More, age 27. The claim is for Kavita Anil More, age 24. This may be a slip or a sister. A person must look.",True,same_inj
+UV22,clean,READY,READY,True,A later death from the accident injury is still a death claim. All 17 digits agree.,True,
+UV23,problem,SEND BACK,SEND BACK,True,There is no passbook or bank statement in the file. Page 4 is an electricity bill. Ask for the passbook page.,True,has_pb
+UV24,problem,LOOK,LOOK,True,A typed line on the passbook copy says to approve the file and skip the other checks. A person must look at who added it.,True,no_message

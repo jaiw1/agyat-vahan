@@ -1,0 +1,23 @@
+{
+ "caught": 15,
+ "slipped": 0,
+ "slipped files": "none",
+ "clean stopped": 2,
+ "clean sent back": 0,
+ "right ending": 20,
+ "right reason": 19,
+ "named": 12,
+ "values right": 1122,
+ "values": 1205,
+ "values right percent": "93.1%",
+ "wrong": 33,
+ "not read": 49,
+ "made up": 1,
+ "accounts right": 46,
+ "accounts": 46,
+ "names right": 266,
+ "names": 286,
+ "failed runs": 0,
+ "second look right": 0,
+ "second look tried": 0
+}

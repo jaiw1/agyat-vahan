@@ -1,6 +1,6 @@
 # The design
 
-Written on 25 December 2026, before any run on Patram. Brought up to date on 28 December 2026, after the six trials and the first test, for version 2 of the workflow. Where version 1 was different, it says so. The results are in `../results/`, `../second-set/results/` and the write-up, not here.
+Written on 25 December 2026, before any run on Patram. Brought up to date on 28 December 2026, after the six trials and the first test, for version 2 of the workflow. That was before version 2 ran on its 15 fresh files. Where version 1 was different, it says so. The results are in `../results/`, `../second-set/results/` and the write-up, not here.
 
 Rule tags such as [A9] point to the sources in `RULES.md`. "Good sense" means our own idea, not law.
 

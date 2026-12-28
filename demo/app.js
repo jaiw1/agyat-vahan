@@ -18,7 +18,7 @@ function showPage() {
   $("page").width = 1000; $("page").height = Math.round(1000 * p.size[1] / p.size[0]); $("page").src = `pages/${low}-${page}.webp`; $("page").alt = `${p.paper}, page ${page} of file ${now.id}, a made-up scan`;
   $("tabs").replaceChildren(...now.pages.map((x) => {
     const again = now.pages.filter((y) => y.paper === x.paper), b = el("button", "", x.paper + (again.length > 1 ? ` ${again.indexOf(x) + 1}` : ""), done && now.see.some((s) => s.p === x.p) ? el("i") : null);
-    b.type = "button"; b.role = "tab"; b.ariaSelected = String(x.p === page); b.onclick = () => turn(x.p); return b;
+    b.type = "button"; b.role = "tab"; b.ariaSelected = String(x.p === page); b.onclick = () => { turn(x.p); $("tabs").children[x.p - 1].focus({ preventScroll: true }); }; return b;
   }));
   $("back").disabled = page === 1; $("on").disabled = page === now.pages.length; $("showread").hidden = !done;
   const [w, h] = p.size, place = (box, e) => { const k = 100 / w, v = 100 / h; Object.assign(e.style, { left: box[0] * k - .3 + "%", top: box[1] * v - .2 + "%", width: (box[2] - box[0]) * k + .6 + "%", height: (box[3] - box[1]) * v + .4 + "%" }); return e; };
@@ -29,6 +29,7 @@ function showPage() {
   if (done && $("overlay").checked) {
     const none = () => el("em", "", "nothing"), rows = p.read.map((r) => el("tr", r[3] === "right" ? "" : "bad", el("td", "", r[0]), el("td", "", r[1] ?? none()), el("td", "", r[2] ?? none())));
     $("readings").append(el("table", "", el("tr", "", el("th", "", "On this page"), el("th", "", "Printed"), el("th", "", "Patram read")), ...rows));
+    if (p.read.some((r) => r[0] === "The vehicle" && r[2] === null)) $("readings").append(el("p", "key", "Asked if the vehicle is known or unknown, Patram gave no answer here. The check uses the words that Patram copied from the report, such as “Unknown driver of unknown vehicle”."));
   }
 }
 
@@ -37,7 +38,7 @@ function turn(p) { page = p; $("sheet").scrollTo(0, 0); showPage(); }
 function verdictLine(f) {
   if (f.clean) return f.got === "READY" ? "Nothing was wrong, and it let the file through." : "Nothing was wrong. It stopped a correct file.";
   if (f.got !== f.want) return "It stopped the file, but a person now has to do what a letter could have done.";
-  return f.reason ? "It found the fault, and nothing else." : "It found the fault, but also raised points that are fine.";
+  return f.reason ? "It found the fault, and nothing else." : "It found the fault, but also raised points that are fine, because Patram misread something else. The red rows below the papers show what.";
 }
 
 function showCover() {
@@ -68,7 +69,7 @@ function showCover() {
   const seen = [...mine].filter(([, s]) => s), ok = seen.filter(([id, s]) => byId.get(id).want === s).length, its = seen.filter(([id]) => byId.get(id).want === byId.get(id).got).length;
   fill(box, top, said, el("p", "why", verdictLine(f)), el("p", "", f.why === "Nothing to fix." ? f.tests : f.why), ...see,
     ...(f.checks.length ? [el("h3", "", f.checks.length === 1 ? "The check that stopped it" : `The ${f.checks.length} checks that stopped it`), el("ul", "", ...f.checks.map((c) => el("li", "", c[0])))] : [el("h3", "", "All 85 checks passed")]),
-    ...(letters.length ? [el("h3", "", "What the family is told"), ...letters.map((l) => el("p", "letter", l))] : []),
+    ...(letters.length ? [el("h3", "", "What the clerk can write to the claimant"), ...letters.map((l) => el("p", "letter", l))] : []),
     next, seen.length > 1 ? el("p", "tally", `So far you chose the right stamp for ${ok} of ${seen.length} files, the workflow for ${its} of the same ${seen.length}.`) : null);
 }
 
@@ -104,10 +105,12 @@ addEventListener("keydown", (e) => {
   if (e.target.closest("input, a") || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "ArrowRight" && page < now.pages.length) turn(page + 1); else if (e.key === "ArrowLeft" && page > 1) turn(page - 1);
 });
-$("sums").append(
-  el("div", "", el("b", "good", `${sums.stopped} of ${sums.faulty}`), "files with a fault were stopped"),
-  el("div", "", el("b", "bad", `${sums.wrongly} of ${sums.clean}`), "correct files were stopped too, all for a person to look at"),
-  el("div", "", el("b", "", `${sums.right.toLocaleString("en-IN")} of ${sums.total.toLocaleString("en-IN")}`), `values were read right, on ${sums.pages} pages`));
+const cards = (id, s, all, how) => $(id).append(
+  el("div", "", el("b", "good", `${s.stopped} of ${s.faulty}`), "files with a fault were stopped"),
+  el("div", "", el("b", "bad", `${s.wrongly} of ${s.clean}`), `correct files were stopped too, ${how}`),
+  el("div", "", el("b", "", `${s.ending} of ${all}`), "files got the right one of the three endings"));
+cards("sums", sums, files.length, "all for a person to look at");
+cards("sums2", sums.second, sums.second.files, "and one of them would have gone back to the family");
 const from = /^#(uv\d\d)(!?)$/i.exec(location.hash);
 if (from?.[2]) mine.set(from[1].toUpperCase(), null);
 openFile(from ? from[1].toUpperCase() : ORDER[0].id, false);

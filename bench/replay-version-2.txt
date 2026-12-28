@@ -1,0 +1,31 @@
+What the checks of version 2 say about the readings that Patram gave of the 24 files on 27 December 2026. Offline, the model was not asked again.
+Version 2 was written after we had seen these readings, so this is no test.
+
+UV01  other than then clean   want READY     got READY     right
+UV02  as on the site  problem want SEND BACK got SEND BACK right  fault named
+UV03  as on the site  clean   want READY     got READY     right
+UV04  as on the site  problem want SEND BACK got SEND BACK right  fault named
+UV05  as on the site  problem want LOOK      got LOOK      right  fault named
+UV06  other than then clean   want READY     got LOOK      WRONG  extra: ifsc_same ifsc_shape
+UV07  as on the site  problem want LOOK      got LOOK      right  fault named
+UV08  other than then clean   want READY     got READY     right
+UV09  as on the site  problem want SEND BACK got LOOK      WRONG  fault named
+UV10  other than then problem want LOOK      got LOOK      right  fault named
+UV11  other than then clean   want READY     got READY     right
+UV12  other than then problem want SEND BACK got SEND BACK right  fault named
+UV13  other than then problem want LOOK      got LOOK      right  fault named  extra: has_pb
+UV14  as on the site  clean   want READY     got READY     right
+UV15  other than then problem want LOOK      got LOOK      right  fault named
+UV16  as on the site  problem want LOOK      got LOOK      right  fault named
+UV17  other than then clean   want READY     got READY     right
+UV18  other than then problem want SEND BACK got SEND BACK right  fault named
+UV19  as on the site  clean   want READY     got LOOK      WRONG  extra: same_pm
+UV20  other than then problem want SEND BACK got LOOK      WRONG  fault named
+UV21  as on the site  problem want LOOK      got LOOK      right  fault named
+UV22  other than then clean   want READY     got READY     right
+UV23  other than then problem want SEND BACK got SEND BACK right  fault named
+UV24  other than then problem want LOOK      got LOOK      right  fault named
+24 files. The same ending and the same raised checks as on the site: 10
+faulty files: 15, stopped 15, planned fault named 15, right ending 13
+clean files: 9, stopped 2, of those sent back 0
+right ending 20 of 24, and nothing extra raised 19 of 24

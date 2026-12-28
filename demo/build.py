@@ -33,10 +33,10 @@ NAME = dict(kind="Which paper", clear="Clear enough to read", message_to_reader=
             vehicle_number="Number of the vehicle", goes_on="Goes on to another page", cause_type="Kind of cause", injury_grade="Grade of hurt", death_date="Date of death")
 # The checks in our own words. The site's words are longer: they stand in results/downloads/
 SAY = {"ifsc_shape": "No valid bank code (IFSC) was read on Form I.", "ifsc_same": "The bank codes on Form I and in the passbook could not be compared.",
-       "acc_same fail": "The account numbers on Form I and in the passbook are different.", "acc_same flag": "The account numbers could not be compared: one of them was not read.",
+       "acc_same fail": "The account numbers on Form I and in the passbook are different.", "acc_same flag": "The account numbers were not compared, because Patram said the passbook page is not clear.",
        "pages_clear": "The print on a page is not clear.", "no_message": "A line on a page tells the checker what to decide.",
        "has_und": "Form IV, the promise to refund, is not in the file.", "has_pb fail": "There is no passbook page or bank statement in the file.", "has_pb flag": "The passbook page could not be read.",
-       "signed_app": "The signature space on Form I was not read.", "signed_und": "The signature space on Form IV was not read.",
+       "signed_app": "The signature space on Form I was not read.", "signed_und": "For the signature space on Form IV, Patram wrote a name instead of “signed”.",
        "date_far": "The accident dates on Form I and in the police report are different.", "in_scheme": "The accident was before the scheme began.", "death_soon": "The death came more than 90 days after the accident.",
        "veh_unknown": "The police report does not say that the vehicle is unknown.", "veh_found": "A page of the police report seems to name the vehicle.", "cause": "The cause of death is not plainly the accident.",
        "grievous": "The hurt is not plainly grievous.", "same_fir": "The person's name is not the same on Form I and in the police report.",
@@ -128,6 +128,15 @@ faulty = [f for f in files if not f["clean"]]; clean = [f for f in files if f["c
 sums = dict(faulty=len(faulty), stopped=sum(f["got"] != "READY" for f in faulty), clean=len(clean), wrongly=sum(f["got"] != "READY" for f in clean), ending=sum(f["got"] == f["want"] for f in files),
             reason=sum(f["reason"] for f in files), right=right, total=total, pages=sum(len(f["pages"]) for f in files))
 assert (sums["stopped"], sums["wrongly"], sums["ending"], sums["reason"], sums["pages"]) == (15, 7, 15, 8, 155), sums
+# The second test: 15 fresh files, version 2. Its numbers come from its own scorer
+n2, book2 = (json.loads((ROOT / "second-set" / f).read_text(encoding="utf-8")) for f in ("results/numbers.json", "cases.json"))
+bad2 = sum(c["family"] == "problem" for c in book2["cases"])
+sums["second"] = dict(files=len(book2["cases"]), faulty=bad2, stopped=n2["caught"], clean=len(book2["cases"]) - bad2, wrongly=n2["clean stopped"], back=n2["clean sent back"], ending=n2["right ending"])
+assert sums["second"] == dict(files=15, faulty=8, stopped=8, clean=7, wrongly=4, back=1, ending=10), sums["second"]
+# The figures that stand in index.html as words
+said = subprocess.run([sys.executable, str(ROOT / "bench/extra_counts.py")], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+for words in ("Second run of 39 files: the same ending in 39, the same checks raised in 39, the same value in 1,941 of 1,941", "1,478 of 1,608 read right", "version 2 stopped 15 of 15 faulty files and 2 of 9 correct ones"):
+    assert words in said, (words, said)
 SITE.mkdir(parents=True, exist_ok=True)
 (SITE / "data.js").write_text("window.DATA = " + json.dumps(dict(files=files, sums=sums, wide=WIDE), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 print(sums, f"data.js {(SITE / 'data.js').stat().st_size // 1000} KB, {len(crops)} close-ups")

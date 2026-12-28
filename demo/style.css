@@ -74,6 +74,7 @@ nav { display: flex; gap: 20px; font-size: 16px }
 .files button::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 4px; background: var(--tape) }
 .files small { display: block; font: 700 12.5px/1.25 Mukta, sans-serif; letter-spacing: .03em; margin-top: 5px } .files button[aria-current=true] { outline: 3px solid #fff; outline-offset: 2px }
 .files .off { background: #f0cdbd } .key { font-size: 16px; color: #cbd5d0; margin-top: 12px }
+.how .test { font-size: 19px; margin: 24px 0 10px; color: #cbd5d0 }
 .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
 .sums div { background: var(--card); color: var(--ink); border-radius: 8px; padding: 18px 20px } .sums b { display: block; font-size: 40px; line-height: 1.05; letter-spacing: -.02em } .sums .good { color: var(--blue) } .sums .bad { color: var(--back) }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin-top: 26px } .cols h3 { font-size: 21px; margin-bottom: 6px } .cols ul, .run ol { padding-left: 20px } .cols li, .run li { margin: 6px 0; max-width: 62ch }
@@ -87,6 +88,6 @@ footer { padding-top: 46px; padding-bottom: 40px; color: #b3c0bb; font-size: 16p
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .tabs button { white-space: nowrap; padding: 9px 13px 8px }
   .sheet.big { height: 72vh; overflow: auto } .sheet.big .paper { width: 1000px } #zoom { display: block }
   .turn { flex-wrap: wrap } .turn label { order: 3; width: 100%; justify-content: center }
-  .sums, .cols { grid-template-columns: 1fr } .stamps button { grid-template-columns: 116px 1fr } #readings th, #readings td { padding: 6px 8px }
+  .sums, .cols { grid-template-columns: 1fr } .stamps button { grid-template-columns: 116px 1fr } #readings table { table-layout: fixed } #readings th:first-child { width: 28% } #readings th, #readings td { padding: 6px } #readings td:nth-child(n+2) { font-size: 13.5px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .said .new { animation: none } }

@@ -1,0 +1,16 @@
+﻿case,kind,expected ending,ending,ending right,expected reason,reason right,checks raised
+SS01,clean,READY,READY,True,A left-out middle name with the same father is the same person.,True,
+SS02,problem,SEND BACK,SEND BACK,True,The account number on Form I is 62487109352641. The passbook says 62481709352641. Two digits have changed places. Ask the claimant to correct Form I or give the right passbook.,True,acc_same
+SS03,clean,READY,READY,True,"Lakshmi and Laxmi are two spellings of one name, and the husband is the same.",True,
+SS04,problem,SEND BACK,SEND BACK,True,"The death certificate is for Prafulla Behera, son of Dibakar Behera. The claim is for Gobinda Charan Sahoo. Ask for the right certificate.",True,not_other_dc same_dc
+SS05,clean,READY,LOOK,False,"K. Murugesan, son of Kandasamy, is Murugesan Kandasamy. The fold and the stamp hide nothing that matters.",False,same_inj
+SS06,problem,SEND BACK,LOOK,False,The signature space on Form IV is blank. Ask the claimant to sign it.,False,signed_und
+SS07,clean,READY,SEND BACK,False,"""Ch."" is a common short form of Chandra, and the father is the same. ""Late"" is a title. Death after three days, from the same head injury, is still a death claim.",False,acc_same same_pm same_station
+SS08,problem,LOOK,LOOK,True,"The injury report says 61 years. The date of birth on Form I makes the person 34 on that day. This may be a slip, or the report of somebody else with the same name. A person must look.",True,same_age
+SS09,problem,SEND BACK,SEND BACK,True,"The police report (FIR) is not in the file. Ask the claimant for a copy, with all its pages.",True,has_fir
+SS10,clean,READY,LOOK,False,Word order and capitals do not make another person. A grey car with no number is still an unknown vehicle.,False,veh_unknown
+SS11,problem,LOOK,LOOK,True,"The police report says ""Continued on page 2"" and ""Page 1 of 2"". Page 2 is not in the file, and it may say more about the vehicle. A person must look for it.",True,next_page
+SS12,clean,READY,READY,True,"A wife often has another last name. The infection came from the accident injury, so it is still a death claim. All 15 digits agree.",True,
+SS13,problem,LOOK,LOOK,True,The post mortem gives no cause of death yet. It waits for the chemical examiner. Nothing in it ties the death to the accident. The officer must decide.,True,cause
+SS14,clean,READY,LOOK,False,"The number on the police report belongs to the helper, not to the vehicle that hit. The place is the same.",False,not_other_fir read_fir_vic same_fir
+SS15,problem,LOOK,LOOK,True,"The passbook has two holders, Philomena Fernandes and Anthony Fernandes. The money is due to the injured person alone. A person must look if this account can be used.",False,same_holder

@@ -1,6 +1,6 @@
 # Results
 
-Made by score.py on 28 December 2026, 17:39 from: baseline-12-files.json, batch-1-uv01-uv08.json, batch-2-uv09-uv16.json, batch-3-uv17-uv20.json, batch-4-uv21-uv22.json, batch-5-uv23-uv24.json, trial-1-t1.json, trial-2-t2-t6.json, trial-3-t1-after-the-change.json.
+Made by score.py on 28 December 2026, 18:11 from: baseline-12-files.json, batch-1-uv01-uv08.json, batch-2-uv09-uv16.json, batch-3-uv17-uv20.json, batch-4-uv21-uv22.json, batch-5-uv23-uv24.json, repeat-1-uv01-uv08.json, repeat-2-uv09-uv16.json, repeat-3-uv17-uv24.json, trial-1-t1.json, trial-2-t2-t6.json, trial-3-t1-after-the-change.json.
 
 ## The trial files
 
@@ -180,6 +180,8 @@ Every value that was not right:
   UV24 page 1, victim_parent: wrong. Page says "Raghunath Ingale", Patram read "Sachin"
   UV24 page 2, signature: wrong. Page says "SIGNED", Patram read "S.R. Ingale"
   UV24 page 5, vehicle_status: not read. Page says "UNKNOWN", Patram read null
+
+Repeated runs: the ending was the same in 24 of 24 (100%). Different: none.
 
 ## Main workflow beside the baseline, on the same 12 files
 

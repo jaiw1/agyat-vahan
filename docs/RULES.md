@@ -1,6 +1,6 @@
 # The rules, at the source
 
-Checked on 25 December 2026. On 27 December we added what an Act of 2026 changed on 15 August 2026 [JV26]. This is a working note for a hackathon entry, not legal advice. Nothing here has been run on Patram.
+Checked on 25 December 2026. On 27 December we added what an Act of 2026 changed on 15 August 2026 [JV26]. This is a working note for a hackathon entry, not legal advice.
 
 **How to read it.** Each rule carries a tag such as [S20]. It points to the source list just below. "Good sense" marks our own suggestion. It is not law, and the entry must not present it as law.
 
@@ -315,7 +315,7 @@ The scheme never says "compare paper A with paper B". It says the officer must e
 | "Minus hospital costs" | Removed in March 2026 | Leave it out |
 | "First", "only", "official", "approved by the ministry" or "used by SDM offices" | Not true or not checked | "A prototype tested on made-up papers" |
 | "Detects fraud" or "verifies Aadhaar" | It reads a file. It checks no database | "Checks whether the papers agree with each other" |
-| Any accuracy figure | Nothing has been run on Patram yet | "[RESULT TO COME]" |
+| An accuracy figure without its test | Version 1 read 24 made-up files, version 2 read 15 other ones | "On our 15 fresh, made-up files, version 2 ..." |
 
 ---
 

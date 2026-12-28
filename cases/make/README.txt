@@ -7,7 +7,7 @@ How the test papers are made. Everything on them is made up. Every page says so 
   ocr.ps1       reads the pages with the text reader built into Windows, on this laptop
   check.py      compares the pages with ../cases.json and looks for problems nobody planned
 
-Make them all again (needs Chrome, Node 22, Python with Pillow and numpy):
+Make them all again (needs Windows with Chrome in its usual folder, Node 22, Python with Pillow and numpy):
   node render.mjs <work>/raw
   python scan.py <work>/raw
   python check.py
